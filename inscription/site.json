@@ -39,7 +39,9 @@
     },
     "sections": [],
     "slug": "inscription",
-    "img": {}
+    "img": {
+      "hero": "img/hero.webp"
+    }
   },
   "FAKE": {
     "price": [

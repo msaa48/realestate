@@ -41,7 +41,9 @@ const UI = {
   },
   "sections": [],
   "slug": "inscription",
-  "img": {}
+  "img": {
+    "hero": "img/hero.webp"
+  }
 };
 
 // ردود المساعد اللي بيخترع (أرقام وهمية مقصودة)
