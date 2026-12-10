@@ -119,6 +119,172 @@ if (IMG.hero) { const hr = document.querySelector(".hero"); hr.classList.add("ha
     if (j.keys) { say(""); g("dpw").value = ""; g("dl").style.display = "none"; g("dm").style.display = "block"; draw(j.keys); }
     else { pw = ""; say(j._s === 401 ? "كلمة السر غلط" : "مفيش اتصال، جرّب تاني", true); }
   };
+  // ===== تاب «الشركات»: فورم نشر شركة جديدة في الريبو (بيستخدم co_publish) =====
+  const dmBox = g("dm"), dkBox = g("dk");
+  const tabsBar = mk("div", "", "tabs");
+  const tKeys = mk("button", "مفاتيح الذكاء", "on"), tCo = mk("button", "الشركات");
+  tabsBar.append(tKeys, tCo);
+  const coBox = mk("div", "", "co"); coBox.style.display = "none";
+  dmBox.insertBefore(tabsBar, dkBox); dmBox.appendChild(coBox);
+  const dTitle = document.querySelector("#dp .dh b");
+  let coBuilt = false;
+  function showTab(t) {
+    const c = t === "co";
+    dkBox.style.display = c ? "none" : "grid"; coBox.style.display = c ? "grid" : "none";
+    tKeys.className = c ? "" : "on"; tCo.className = c ? "on" : "";
+    dTitle.textContent = c ? "لوحة المطوّر: الشركات" : "لوحة المطوّر: مفاتيح الذكاء الاصطناعي";
+    say("");
+    if (c && !coBuilt) { coBuilt = true; buildCo(); }
+  }
+  tKeys.onclick = () => showTab("keys"); tCo.onclick = () => showTab("co");
+
+  // ألوان: n, n2, gd من المستخدم، والباقي بيتحسب
+  const hx = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const toHex = a => "#" + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+  const mixc = (a, b, t) => { const x = hx(a), y = hx(b); return toHex(x.map((v, i) => v + (y[i] - v) * t)); };
+  const deriveVars = (n, n2, gd) => ({ n, n2, gd, bg: mixc(n, "#ffffff", 0.95), t: mixc(n, "#000000", 0.62), h: mixc(n, "#ffffff", 0.13), g2: gd, lt: mixc(n, "#ffffff", 0.94) });
+
+  // ضغط الصورة على الموبايل: WebP (ولو المتصفح مش بيدعمه: JPEG، واللوجو PNG عشان الشفافية)
+  async function pack(file, maxW, q, alpha) {
+    const url = URL.createObjectURL(file);
+    try {
+      const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+      const w = Math.min(maxW, im.naturalWidth), h = Math.round(im.naturalHeight * w / im.naturalWidth);
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const x = c.getContext("2d");
+      if (!alpha) { x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); }
+      x.drawImage(im, 0, 0, w, h);
+      const toB = (t, qq) => new Promise(r => c.toBlob(r, t, qq));
+      let b = await toB("image/webp", q), ext = "webp";
+      if (!b || b.type !== "image/webp") {
+        if (alpha) { b = await toB("image/png"); ext = "png"; } else { b = await toB("image/jpeg", q); ext = "jpeg"; }
+      }
+      if (!b) throw new Error("blob");
+      const b64 = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(",")[1]); f.onerror = no; f.readAsDataURL(b); });
+      return { ext, b64, kb: Math.round(b.size / 1024), prev: URL.createObjectURL(b) };
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  // خانة صورة: اختيار + ضغط + معاينة. بترجّع { el, get() }
+  function imgPicker(label, maxW, q, alpha) {
+    const wrap = mk("div", "", "ip"); let val = null;
+    const fi = mk("input"); fi.type = "file"; fi.accept = "image/*";
+    const info = mk("div", "", "inf"); const pv = mk("img", "", "pv"); pv.style.display = "none"; pv.alt = "";
+    const rm = mk("button", "شيل الصورة", "x"); rm.style.display = "none";
+    fi.onchange = async () => {
+      const f = fi.files && fi.files[0]; if (!f) return;
+      info.textContent = "بضغط الصورة...";
+      try {
+        const r = await pack(f, maxW, q, alpha);
+        val = r; pv.src = r.prev; pv.style.display = "block"; rm.style.display = "inline-block";
+        info.textContent = "✅ اتضغطت " + r.kb + " ك.ب (" + r.ext + ")";
+      } catch (e) { val = null; info.textContent = "❌ الصورة ماتفتحتش، جرّب صورة تانية"; }
+    };
+    rm.onclick = () => { val = null; fi.value = ""; pv.style.display = "none"; rm.style.display = "none"; info.textContent = ""; };
+    wrap.append(mk("b", label), fi, info, pv, rm);
+    return { el: wrap, get: () => val };
+  }
+
+  const fld = (label, el, ltr) => { const l = mk("label"); l.appendChild(mk("span", label)); if (ltr) el.classList.add("l"); l.appendChild(el); return l; };
+  const inp = (ph, type) => { const e = mk("input"); e.type = type || "text"; if (ph) e.placeholder = ph; return e; };
+  const area = (ph, rows) => { const e = mk("textarea"); e.rows = rows || 2; if (ph) e.placeholder = ph; return e; };
+
+  function buildCo() {
+    const F = {
+      slug: inp("مثال: nile-group", "text"), name: inp("اسم الشركة بالكامل"), short: inp("الاسم القصير (اللي في اللوجو)"), sub: inp("الوصف الصغير تحت اللوجو"),
+      about: area("نبذة قصيرة عن الشركة", 3), phone: inp("01xxxxxxxxx", "tel"), phone2: inp("اختياري", "tel"), wa: inp("201xxxxxxxxx", "tel"),
+      addr: inp("العنوان"), chips: inp("الشرائح مفصولة بفاصلة: مشروع 1، 17 فدان، ...")
+    };
+    F.slug.autocapitalize = "none"; F.slug.autocomplete = "off"; F.slug.maxLength = 30;
+    const col = (v) => { const e = inp("", "color"); e.value = v; return e; };
+    const C = { n: col("#305040"), n2: col("#1f3429"), gd: col("#F09000") };
+    const logo = imgPicker("اللوجو (اختياري، يفضل PNG شفاف)", 440, 0.8, true);
+    const hero = imgPicker("صورة الهيرو (اختياري)", 900, 0.6, false);
+    const list = mk("div", "", "pjs"); const pjs = [];
+    const res = mk("div", "", "rs");
+    const pub = mk("button", "انشر"); const chk = mk("button", "اختبار الربط بجيت هب", "g");
+    let overOk = "";
+
+    function addProject() {
+      const P = { name: inp("اسم المشروع"), tag: inp("سطر تعريفي (tagline)"), facts: area("معلومات المشروع، كل معلومة في سطر", 4), pay: inp("شروط الدفع (اختياري)"), del: inp("التسليم (اختياري)"), img: imgPicker("صورة المشروع", 560, 0.72, false) };
+      const box = mk("div", "", "pj");
+      const rmb = mk("button", "حذف المشروع", "x");
+      box.append(fld("اسم المشروع", P.name), fld("سطر تعريفي", P.tag), fld("المعلومات (سطر لكل معلومة)", P.facts), fld("شروط الدفع (بتظهر في الكارت بس، المساعد مابيشوفهاش)", P.pay), fld("التسليم (بيظهر في الكارت بس)", P.del), P.img.el, rmb);
+      rmb.onclick = () => { if (rmb.dataset.s !== "1") { rmb.dataset.s = "1"; rmb.textContent = "تأكيد الحذف؟"; return; } const i = pjs.indexOf(P); if (i > -1) pjs.splice(i, 1); box.remove(); };
+      pjs.push(P); list.appendChild(box);
+    }
+    const addb = mk("button", "+ مشروع", "g"); addb.onclick = addProject;
+    addProject();
+
+    coBox.append(
+      mk("b", "بيانات الشركة"),
+      fld("slug (حروف إنجليزي صغيرة وأرقام وشرطة، 2 لـ 30) وهو اسم الفولدر واللينك", F.slug, true),
+      fld("اسم الشركة", F.name), fld("الاسم القصير", F.short), fld("الوصف الصغير", F.sub), fld("نبذة (about)", F.about),
+      fld("التليفون", F.phone, true), fld("تليفون تاني (اختياري)", F.phone2, true), fld("واتساب (بالصيغة الدولية، من غير + )", F.wa, true),
+      fld("العنوان", F.addr), fld("الشرائح", F.chips),
+      mk("b", "الألوان"));
+    const cr = mk("div", "", "cl"); cr.append(fld("الأساسي", C.n), fld("الأغمق", C.n2), fld("التمييز", C.gd)); coBox.appendChild(cr);
+    coBox.append(logo.el, hero.el, mk("b", "المشروعات"), list, addb, pub, chk, res);
+
+    const bad = m => { say(m, true); return null; };
+    function collect() {
+      const slug = F.slug.value.trim().toLowerCase();
+      if (!/^[a-z0-9][a-z0-9-]{1,29}$/.test(slug) || ["core", "img", "assets"].includes(slug)) return bad("الـ slug غلط: حروف إنجليزي صغيرة وأرقام وشرطة بس، من 2 لـ 30");
+      const name = F.name.value.trim(), short = F.short.value.trim(), about = F.about.value.trim();
+      if (!name) return bad("اكتب اسم الشركة"); if (!short) return bad("اكتب الاسم القصير");
+      const phone = F.phone.value.replace(/\s/g, ""), phone2 = F.phone2.value.replace(/\s/g, ""), wa = F.wa.value.replace(/[\s+]/g, "");
+      if (!/^\d{6,15}$/.test(phone)) return bad("التليفون لازم يبقى أرقام بس");
+      if (phone2 && !/^\d{6,15}$/.test(phone2)) return bad("التليفون التاني لازم يبقى أرقام بس");
+      if (!/^\d{8,15}$/.test(wa)) return bad("الواتساب لازم يبقى أرقام بالصيغة الدولية، زي 201xxxxxxxxx");
+      const projects = [], images = [], seen = new Set();
+      if (logo.get()) images.push({ key: "logo", id: "logo", ext: logo.get().ext, b64: logo.get().b64 });
+      if (hero.get()) images.push({ key: "hero", id: "hero", ext: hero.get().ext, b64: hero.get().b64 });
+      for (let i = 0; i < pjs.length; i++) {
+        const P = pjs[i], pn = P.name.value.trim();
+        if (!pn) return bad("مشروع رقم " + (i + 1) + " من غير اسم");
+        if (seen.has(pn) || ["hero", "logo", "clip"].includes(pn)) return bad("اسم المشروع «" + pn + "» متكرر أو محجوز");
+        seen.add(pn);
+        const o = { name: pn };
+        if (P.tag.value.trim()) o.tagline = P.tag.value.trim();
+        const facts = P.facts.value.split("\n").map(s => s.trim()).filter(Boolean); if (facts.length) o.facts = facts;
+        if (P.pay.value.trim()) o.payment = P.pay.value.trim();
+        if (P.del.value.trim()) o.delivery = P.del.value.trim();
+        projects.push(o);
+        const im = P.img.get(); if (im) images.push({ key: pn, id: "p" + (i + 1), ext: im.ext, b64: im.b64 });
+      }
+      if (!projects.length) return bad("ضيف مشروع واحد على الأقل");
+      const SITE = { name, about, phone, whatsapp: wa, address: F.addr.value.trim(), preparedBy: null, projects };
+      if (phone2) SITE.phone2 = phone2;
+      const UI = { short, sub: F.sub.value.trim(), chips: F.chips.value.split(/[,،]/).map(s => s.trim()).filter(Boolean), calls: phone2 ? [{ label: "اتصل بالخط التاني", phone: "phone2" }] : [], badges: projects.some(p => p.payment || p.delivery), vars: deriveVars(C.n.value, C.n2.value, C.gd.value), sections: [] };
+      return { slug, SITE, UI, images };
+    }
+
+    async function exists(slug) {
+      const h = async f => { try { return (await fetch("../" + slug + "/" + f, { method: "HEAD", cache: "no-store" })).ok; } catch (e) { return false; } };
+      if (!(await h("index.html"))) return "none";
+      return (await h("site.json")) ? "own" : "legacy";
+    }
+    const ERR = { bad_slug: "الـ slug مرفوض", bad_site: "بيانات الشركة ناقصة", img_unlinked: "صورة مش مربوطة بمشروع", bad_img: "صورة غلط", unauthorized: "كلمة السر غلط", too_many: "محاولات كتير، استنى شوية" };
+    pub.onclick = async () => {
+      res.textContent = ""; const body = collect(); if (!body) return;
+      pub.disabled = true; say("بفحص الـ slug...");
+      try {
+        const ex = await exists(body.slug);
+        if (ex === "legacy") return say("الشركة دي من الأربعة القديمة وتتعدل يدويًا. اختار slug تاني.", true);
+        if (ex === "own" && overOk !== body.slug) { overOk = body.slug; return say("الشركة دي موجودة. اضغط انشر تاني لو عايز تستبدلها.", true); }
+        say("بنشر ورفع الصور...");
+        const j = await call("co_publish", body);
+        if (j.ok) {
+          overOk = ""; say("اتنشرت ✅ (commit " + j.commit + ")، الصفحة بتاخد دقيقة لحد ما تظهر");
+          const a = mk("a", j.url); a.href = j.url; a.target = "_blank"; a.rel = "noopener"; res.appendChild(a);
+        } else {
+          say("فشل النشر: " + (ERR[j.error] || (j.detail ? j.detail : j.error === "net" ? "مفيش اتصال" : "غير معروف")) + (j.key ? " (" + j.key + ")" : ""), true);
+          if (j.error === "server") { const k = await call("gh_check"); say(k.ok ? (k.push ? "التوكن شغال وفيه صلاحية push، المشكلة تانية: " + (j.detail || "؟") : "التوكن شغال بس من غير صلاحية push") : "التوكن مش شغال أو مش متحط", true); }
+        }
+      } finally { pub.disabled = false; }
+    };
+    chk.onclick = async () => { say("..."); const k = await call("gh_check"); say(k.ok ? (k.push ? "الربط بجيت هب شغال وفيه صلاحية push ✅" : "التوكن شغال بس من غير صلاحية push ❌") : "التوكن مش شغال أو مش متحط ❌", !(k.ok && k.push)); };
+  }
 })();
 // ===== موشن: اللوجو بيطلع من تحت + الكلام بيظهر كلمة كلمة =====
 (function () {

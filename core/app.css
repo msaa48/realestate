@@ -99,3 +99,23 @@ h2.s{color:var(--n);font-size:1.25rem;margin:26px 0 10px;border-inline-start:4px
 .hero p,.hero .chips span{text-shadow:0 1px 8px rgba(0,0,0,.75)}
 .hero{padding-bottom:40px}
 .pick{margin-top:26px}
+
+/* تاب الشركات في لوحة المطوّر */
+#dp .tabs{display:flex;gap:8px;margin-bottom:10px}
+#dp .tabs button{flex:1;font:inherit;border:0;border-radius:10px;padding:10px;background:#e6e8ee;color:#222;cursor:pointer}
+#dp .tabs button.on{background:var(--n);color:#fff}
+#dp .co{display:grid;gap:10px}
+#dp .co label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+#dp .co input,#dp .co textarea{direction:rtl;text-align:right}
+#dp .co .l{direction:ltr;text-align:left}
+#dp .co input[type=color]{height:44px;padding:2px}
+#dp .co .cl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#dp .co .pj,#dp .co .ip{border:1px solid #dde;border-radius:12px;padding:12px;display:grid;gap:8px}
+#dp .co .pjs{display:grid;gap:10px}
+#dp .co button{font:inherit;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;background:var(--n);color:#fff}
+#dp .co button.g{background:#e6e8ee;color:#222}
+#dp .co button.x{background:var(--r)}
+#dp .co button:disabled{opacity:.5}
+#dp .co img.pv{max-width:100%;max-height:110px;object-fit:contain;border-radius:8px;border:1px solid #dde;background:#f4f4f4}
+#dp .co .inf{font-size:.85rem}
+#dp .co .rs a{font-weight:700;text-decoration:underline;color:var(--n);word-break:break-all;direction:ltr;display:block}
