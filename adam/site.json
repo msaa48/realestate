@@ -40,7 +40,9 @@
     },
     "sections": [],
     "slug": "adam",
-    "img": {}
+    "img": {
+      "hero": "img/hero.webp"
+    }
   },
   "FAKE": {
     "price": [

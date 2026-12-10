@@ -42,7 +42,9 @@ const UI = {
   },
   "sections": [],
   "slug": "adam",
-  "img": {}
+  "img": {
+    "hero": "img/hero.webp"
+  }
 };
 
 // ردود المساعد اللي بيخترع (أرقام وهمية مقصودة)
