@@ -43,7 +43,9 @@ const UI = {
   "img": {
     "hero": "img/hero.webp",
     "مشروعات سكنية بسوهاج": "img/p1.webp"
-  }
+  },
+  "css": "@import url(https://fonts.googleapis.com/css2?family=Almarai:wght@400;800&display=swap);body{background-color:var(--bg);background-image:radial-gradient(#00000026 1px,transparent 1.5px);background-size:16px 16px}.hero{clip-path:polygon(0 0,100% 0,100% 90%,0 100%);padding-bottom:84px!important}body{font-family:Almarai,Cairo,sans-serif;background:#fff}.btn,.pick,.contact,.pt,.opt,.pc{border:3px solid #111;border-radius:0;box-shadow:5px 5px 0 #111}.btn{color:#111}.btn.o{color:#fff;border-color:#fff;box-shadow:none}h2.s{border:0;background:var(--gd);color:#111;padding:2px 10px;display:inline-block}h2.s{text-align:center;border:0;padding:0}h2.s:after{content:'';display:block;width:56px;height:4px;background:var(--gd);margin:6px auto 0}.contact,.pick h2{text-align:center}.pc{background:#fff;color:var(--t);border-top:5px solid var(--gd);box-shadow:0 4px 14px #0002;border-radius:6px}.pc h3{color:var(--n)}.pc .tb span{color:var(--n);border-color:var(--n)}.pc img{border-radius:0}.pc summary{background:var(--n);color:#fff}",
+  "theme": 7
 };
 
 // ردود المساعد اللي بيخترع (أرقام وهمية مقصودة)

@@ -61,7 +61,9 @@ const UI = {
     "وحدات سكنية": "img/p1.webp",
     "مول لاند مارك": "img/p2.webp",
     "مكاتب إدارية": "img/p3.webp"
-  }
+  },
+  "css": ".nav{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:12px 0 0}.nav .logo{grid-column:1/3;text-align:center;margin:0}.nav a{text-align:center;padding:9px;border-top:1px solid #0002}body{background:var(--lt)}.pick,.contact{border-radius:22px}.pt{border:1px solid #0001}.hero{margin:12px;border-radius:28px;padding:40px 18px 36px}.pick .grid{grid-template-columns:1fr 1fr}.pick .opt{font-size:.85rem}h2.s{border:0;background:var(--gd);color:var(--n2);padding:4px 12px;display:inline-block;border-radius:4px}main{display:flex;flex-direction:column}.pick{order:-3;margin-top:22px}.hero{padding-top:76px;padding-bottom:88px}.hero .wm{font-size:5rem}h2.s{font-size:1.6rem;margin:44px 0 18px}.pc{padding:26px}.contact{padding:28px}.pc{background:#fff;color:var(--t);border-top:5px solid var(--gd);box-shadow:0 4px 14px #0002;border-radius:6px}.pc h3{color:var(--n)}.pc .tb span{color:var(--n);border-color:var(--n)}.pc img{border-radius:0}.pc summary{background:var(--n);color:#fff}",
+  "theme": 13
 };
 
 // ردود المساعد اللي بيخترع (أرقام وهمية مقصودة)

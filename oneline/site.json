@@ -40,7 +40,9 @@
     },
     "sections": [],
     "slug": "oneline",
-    "img": {}
+    "img": {},
+    "css": ".nav{margin:10px 12px 0;border-radius:40px;top:8px;padding:8px 20px;box-shadow:0 8px 22px #0003}h2.s{text-align:center;border:0;padding:0}h2.s:after{content:'';display:block;width:56px;height:4px;background:var(--gd);margin:6px auto 0}.contact,.pick h2{text-align:center}main{display:flex;flex-direction:column}.vid{order:9}.pick{order:8}.contact{order:10}body{line-height:1.5}.hero{padding-top:28px;padding-bottom:30px}.hero .wm{font-size:3rem}h2.s{font-size:1.05rem;margin:16px 0 8px}.pc{padding:12px}.pc h3{font-size:1.2rem}.bar{background:none;box-shadow:none;justify-content:center;gap:10px}.bar a,.bar button{flex:none;border-radius:30px;padding:10px 20px;box-shadow:0 4px 14px #0005}.pc{background:#fff;color:var(--t);border-top:5px solid var(--gd);box-shadow:0 4px 14px #0002;border-radius:6px}.pc h3{color:var(--n)}.pc .tb span{color:var(--n);border-color:var(--n)}.pc img{border-radius:0}.pc summary{background:var(--n);color:#fff}",
+    "theme": 12
   },
   "FAKE": {
     "price": [
