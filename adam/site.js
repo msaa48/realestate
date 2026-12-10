@@ -43,6 +43,7 @@ const UI = {
   "sections": [],
   "slug": "adam",
   "img": {
+    "logo": "img/logo.png",
     "hero": "img/hero.webp"
   }
 };
