@@ -71,6 +71,7 @@ const UI = {
   "sections": [],
   "slug": "ebny",
   "img": {
+    "logo": "img/logo.png",
     "hero": "img/hero.webp"
   }
 };
