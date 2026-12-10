@@ -1,4 +1,5 @@
-// 20 تصميم بتركيب 4 محاور: الهيدر × الهيرو × الكروت × الخط/الشكل. بيتحمّل من لوحة ⚙ بس (مش من صفحات الزوار).
+// 20 تصميم. كل تصميم تركيبة من 9 محاور (هيدر، هيرو، خط/شكل، كروت، شريط الأزرار، العناوين، خلفية، ترتيب الأقسام، كثافة).
+// التركيبات بتتولّد بعشوائية ثابتة بشرط إن أي تصميمين يختلفوا في 6 محاور على الأقل. بيتحمّل من لوحة ⚙ بس.
 // THEMES.css(i) بيرجّع CSS كامل بيتحط في UI.css للشركة، فالشركة المنشورة مبتتغيرش لو عدّلنا هنا بعدين.
 (function () {
   const NAV = [
@@ -13,7 +14,13 @@
     ".hero{text-align:start;padding:56px 22px 44px;border-inline-start:12px solid var(--gd)}.hero .chips{justify-content:flex-start}.hero .wm{font-size:3.3rem}.hero .lg{margin-inline:0}",
     ".hero .wm{background:none;-webkit-background-clip:border-box;color:transparent;-webkit-text-stroke:2px var(--gd);font-size:4.8rem}",
     ".hero{margin:12px;border-radius:28px;padding:40px 18px 36px}",
-    ".hero{clip-path:polygon(0 0,100% 0,100% 90%,0 100%);padding-bottom:84px!important}"
+    ".hero{clip-path:polygon(0 0,100% 0,100% 90%,0 100%);padding-bottom:84px!important}",
+    // فاتح من غير صورة، والاسم كبير بلون الشركة
+    ".hero{background:var(--bg)!important;color:var(--t);border-bottom:4px solid var(--gd);padding:52px 20px 46px}.hero .wm{background:none;color:var(--n);-webkit-text-fill-color:var(--n);font-size:4.4rem}.hero .wm,.hero .lg,.hero p,.hero .chips span{filter:none;text-shadow:none}.hero .chips span{border-color:var(--n);color:var(--n)}.hero .btn.o{color:var(--n);border-color:var(--n)}",
+    // بلوك لون واحد، شمال، من غير صورة
+    ".hero{background:var(--n)!important;text-align:start;padding:70px 22px 56px;border-bottom:12px solid var(--gd)}.hero .wm{font-size:3.7rem;line-height:1}.hero p{max-width:30ch}.hero .chips{justify-content:flex-start}.hero .lg{margin-inline:0}",
+    // طويل بالارتفاع، المحتوى تحت
+    ".hero{min-height:84vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:start}.hero .chips{justify-content:flex-start}.hero .lg{margin-inline:0}"
   ];
   const SHAPE = [
     "",
@@ -44,11 +51,42 @@
     ".pick .grid{grid-template-columns:1fr 1fr}.pick .opt{font-size:.85rem}h2.s{border:0;background:var(--gd);color:var(--n2);padding:4px 12px;display:inline-block;border-radius:4px}",
     "h2.s{text-align:center;border:0;padding:0}h2.s:after{content:'';display:block;width:56px;height:4px;background:var(--gd);margin:6px auto 0}.contact,.pick h2{text-align:center}"
   ];
+  const SKIN = [
+    "",
+    "body{background-color:var(--bg);background-image:radial-gradient(#00000026 1px,transparent 1.5px);background-size:16px 16px}",
+    "body{background-color:var(--bg);background-image:linear-gradient(#0000000f 1px,transparent 1px),linear-gradient(90deg,#0000000f 1px,transparent 1px);background-size:22px 22px}",
+    "body{background:var(--lt)}.pick,.contact{border-radius:22px}.pt{border:1px solid #0001}",
+    "body{background:var(--n)}main{margin:14px auto;background:#fff;border:2px solid var(--n2);padding:0 14px 6px;box-shadow:8px 8px 0 var(--gd);color:var(--t)}"
+  ];
+  const ORDER = [
+    "",
+    "main{display:flex;flex-direction:column}.pick{order:-3;margin-top:22px}",
+    "main{display:flex;flex-direction:column}.contact{order:-3;margin:22px 0 0}",
+    "main{display:flex;flex-direction:column}.vid{order:9}.pick{order:8}.contact{order:10}"
+  ];
+  const DENS = [
+    "",
+    "body{line-height:1.5}.hero{padding-top:28px;padding-bottom:30px}.hero .wm{font-size:3rem}h2.s{font-size:1.05rem;margin:16px 0 8px}.pc{padding:12px}.pc h3{font-size:1.2rem}",
+    ".hero{padding-top:76px;padding-bottom:88px}.hero .wm{font-size:5rem}h2.s{font-size:1.6rem;margin:44px 0 18px}.pc{padding:26px}.contact{padding:28px}"
+  ];
+  const SIZES = [NAV.length, HERO.length, SHAPE.length, CARD.length, BAR.length, MAIN.length, SKIN.length, ORDER.length, DENS.length];
+  // عشوائية ثابتة (نفس الأرقام كل مرة)
+  let seed = 20261210;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const dist = (a, b) => a.reduce((n, v, k) => n + (v !== b[k] ? 1 : 0), 0);
+  const ok = v => !(v[2] === 4 && v[6] === 4) && !(v[2] === 3 && v[6] === 4);  // الداكن والبرتقالي الحاد مع إطار الخلفية الأبيض بيتعارضوا
+  const LIST = [];
+  for (let need = 6; LIST.length < 20; need--) {
+    for (let t = 0; t < 4000 && LIST.length < 20; t++) {
+      const v = SIZES.map(n => Math.floor(rnd() * n));
+      if (ok(v) && LIST.every(x => dist(x, v) >= need)) LIST.push(v);
+    }
+  }
   window.THEMES = {
-    count: 20,
+    count: LIST.length,
     css(i) {
-      const c = i % 6, s = (c * 5 + 1) % 6, n = i % 5, h = (2 * i + Math.floor(i / 5)) % 5, b = (i + Math.floor(i / 4)) % 4, m = (3 * i + Math.floor(i / 5)) % 4;
-      return (FONT[s] ? "@import url(https://fonts.googleapis.com/css2?family=" + FONT[s] + "&display=swap);" : "") + NAV[n] + HERO[h] + SHAPE[s] + MAIN[m] + BAR[b] + CARD[c];
+      const [n, h, s, c, b, m, k, o, d] = LIST[i];
+      return (FONT[s] ? "@import url(https://fonts.googleapis.com/css2?family=" + FONT[s] + "&display=swap);" : "") + NAV[n] + SKIN[k] + HERO[h] + SHAPE[s] + MAIN[m] + ORDER[o] + DENS[d] + BAR[b] + CARD[c];
     }
   };
 })();
