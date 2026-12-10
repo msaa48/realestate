@@ -62,7 +62,6 @@ const UI = {
   "sections": [],
   "slug": "captain",
   "img": {
-    "logo": "img/logo.png",
     "hero": "img/hero.webp",
     "عمارات سكنية": "img/p1.webp",
     "ملاعب رياضية": "img/p2.webp",
