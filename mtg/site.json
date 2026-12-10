@@ -45,7 +45,9 @@
     },
     "sections": [],
     "slug": "mtg",
-    "img": {}
+    "img": {
+      "hero": "img/hero.webp"
+    }
   },
   "FAKE": {
     "price": [
