@@ -68,7 +68,9 @@
     },
     "sections": [],
     "slug": "ebny",
-    "img": {}
+    "img": {
+      "hero": "img/hero.webp"
+    }
   },
   "FAKE": {
     "price": [
