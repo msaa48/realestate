@@ -40,7 +40,10 @@ const UI = {
   },
   "sections": [],
   "slug": "elsafwa",
-  "img": {}
+  "img": {
+    "hero": "img/hero.webp",
+    "مشروعات سكنية بسوهاج": "img/p1.webp"
+  }
 };
 
 // ردود المساعد اللي بيخترع (أرقام وهمية مقصودة)
