@@ -42,6 +42,7 @@ const UI = {
   "sections": [],
   "slug": "inscription",
   "img": {
+    "logo": "img/logo.png",
     "hero": "img/hero.webp"
   }
 };
