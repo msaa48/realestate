@@ -43,7 +43,7 @@ function cards(list, box) {
     if (p.tagline) { const t = document.createElement("p"); t.className = "tg"; t.textContent = p.tagline; d.appendChild(t); }
     const h = document.createElement("h3"); h.textContent = p.name; d.appendChild(h);
     if (UI.badges && (p.payment || p.delivery)) { const bx = document.createElement("div"); bx.className = "tb"; [p.payment, p.delivery].filter(Boolean).forEach(t => { const sp = document.createElement("span"); sp.textContent = t; bx.appendChild(sp); }); d.appendChild(bx); }
-    if (p.facts.length) {
+    if (p.facts && p.facts.length) {
       const dt = document.createElement("details"); const sm = document.createElement("summary"); sm.textContent = "اعرف المزيد"; dt.appendChild(sm);
       const u = document.createElement("ul"); p.facts.forEach(f => { const l = document.createElement("li"); l.textContent = f; u.appendChild(l); });
       dt.appendChild(u); d.appendChild(dt);
@@ -224,10 +224,33 @@ if (IMG.hero) { const hr = document.querySelector(".hero"); hr.classList.add("ha
       fld("العنوان", F.addr), fld("الشرائح", F.chips),
       mk("b", "الألوان"));
     const cr = mk("div", "", "cl"); cr.append(fld("الأساسي", C.n), fld("الأغمق", C.n2), fld("التمييز", C.gd)); coBox.appendChild(cr);
-    coBox.append(logo.el, hero.el, mk("b", "المشروعات"), list, addb, pub, chk, res);
+    // ----- اختيار التصميم: معاينة حيّة مصغّرة لكل تصميم ببيانات الشركة اللي كتبتها -----
+    let chosen = -1; const thWrap = mk("div", "", "ths"), prev = mk("button", "عاين التصاميم واختار", "g");
+    const ov = mk("div", "", "ov"), ovf = mk("iframe"), ovx = mk("button", "إغلاق", "x"); ov.style.display = "none"; ov.append(ovx, ovf); document.body.appendChild(ov); ovx.onclick = () => { ov.style.display = "none"; ovf.srcdoc = ""; };
+    const loadThemes = () => window.THEMES ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "../core/themes.js"; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+    const pdoc = (b, css) => {
+      const im = {}; b.images.forEach(i => { im[i.key] = "data:image/" + i.ext + ";base64," + i.b64; });
+      const j = o => JSON.stringify(o).replace(/</g, "\\u003c"), base = new URL("../core/", location.href).href;
+      return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=360"><link rel="stylesheet" href="' + base + 'app.css"><script>const SITE=' + j(Object.assign({ workerUrl: "https://vwscbifnzrntkmkzsnco.supabase.co/functions/v1/chat" }, b.SITE)) + ',UI=' + j(Object.assign({}, b.UI, { img: im, css: css, slug: "preview" })) + ',FAKE={};<\/script></head><body><script src="' + base + 'app.js"><\/script></body></html>';
+    };
+    prev.onclick = async () => {
+      const b = collect(true); if (!b) return; say("بحمّل التصاميم...");
+      try { await loadThemes(); } catch (e) { return say("مقدرتش أحمّل التصاميم، جرّب تاني", true); }
+      say("اضغط على التصميم عشان تختاره، و🔍 عشان تكبّره"); thWrap.textContent = ""; chosen = -1;
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const f = e.target.firstChild; if (!f.srcdoc) f.srcdoc = pdoc(b, THEMES.css(+e.target.dataset.i)); io.unobserve(e.target); } }), { root: g("dp"), rootMargin: "400px" });
+      for (let i = 0; i < THEMES.count; i++) {
+        const th = mk("div", "", "th"); th.dataset.i = i; const f = mk("iframe"); f.title = "تصميم " + (i + 1); f.setAttribute("scrolling", "no");
+        const zb = mk("button", "🔍", "zm");
+        zb.onclick = ev => { ev.stopPropagation(); ovf.srcdoc = pdoc(b, THEMES.css(i)); ov.style.display = "grid"; };
+        th.onclick = () => { chosen = i; [...thWrap.children].forEach(x => x.classList.toggle("on", x === th)); say("اخترت تصميم " + (i + 1) + " ✅"); };
+        th.append(f, mk("span", "تصميم " + (i + 1)), zb); thWrap.appendChild(th);
+      }
+      [...thWrap.children].forEach(th => { th.firstChild.style.transform = "scale(" + (th.clientWidth / 360) + ")"; io.observe(th); });
+    };
+    coBox.append(logo.el, hero.el, mk("b", "المشروعات"), list, addb, mk("b", "التصميم (اللي تختاره هو اللي يتنشر)"), prev, thWrap, pub, chk, res);
 
     const bad = m => { say(m, true); return null; };
-    function collect() {
+    function collect(pv) {
       const slug = F.slug.value.trim().toLowerCase();
       if (!/^[a-z0-9][a-z0-9-]{1,29}$/.test(slug) || ["core", "img", "assets"].includes(slug)) return bad("الـ slug غلط: حروف إنجليزي صغيرة وأرقام وشرطة بس، من 2 لـ 30");
       const name = F.name.value.trim(), short = F.short.value.trim(), about = F.about.value.trim();
@@ -246,7 +269,7 @@ if (IMG.hero) { const hr = document.querySelector(".hero"); hr.classList.add("ha
         seen.add(pn);
         const o = { name: pn };
         if (P.tag.value.trim()) o.tagline = P.tag.value.trim();
-        const facts = P.facts.value.split("\n").map(s => s.trim()).filter(Boolean); if (facts.length) o.facts = facts;
+        const facts = P.facts.value.split("\n").map(s => s.trim()).filter(Boolean); o.facts = facts;
         if (P.pay.value.trim()) o.payment = P.pay.value.trim();
         if (P.del.value.trim()) o.delivery = P.del.value.trim();
         projects.push(o);
@@ -256,6 +279,7 @@ if (IMG.hero) { const hr = document.querySelector(".hero"); hr.classList.add("ha
       const SITE = { name, about, phone, whatsapp: wa, address: F.addr.value.trim(), preparedBy: null, projects };
       if (phone2) SITE.phone2 = phone2;
       const UI = { short, sub: F.sub.value.trim(), chips: F.chips.value.split(/[,،]/).map(s => s.trim()).filter(Boolean), calls: phone2 ? [{ label: "اتصل بالخط التاني", phone: "phone2" }] : [], badges: projects.some(p => p.payment || p.delivery), vars: deriveVars(C.n.value, C.n2.value, C.gd.value), sections: [] };
+      if (!pv) { if (chosen < 0) return bad("اختار تصميم الأول: اضغط «عاين التصاميم»"); UI.css = window.THEMES.css(chosen); UI.theme = chosen + 1; }
       return { slug, SITE, UI, images };
     }
 
