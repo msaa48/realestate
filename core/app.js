@@ -34,6 +34,7 @@ let mode = null, hist = [], busy = false;
 
 // ----- عرض الصفحة من SITE -----
 $("demo").textContent = "نموذج تجريبي من إعدادي" + (SITE.preparedBy ? " (" + SITE.preparedBy + ")" : "") + "، مش تابع لشركة " + UI.short + " ولا معتمد منها.";
+document.body.insertBefore($("demo"), document.querySelector(".bar")); // تنبيه "نموذج تجريبي" في آخر الصفحة
 $("ab").textContent = SITE.about; $("ad").textContent = SITE.address;
 $("ca").href = "tel:" + SITE.phone; $("wl").href = "https://wa.me/" + SITE.whatsapp;
 function cards(list, box) {
