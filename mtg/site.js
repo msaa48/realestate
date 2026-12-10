@@ -48,6 +48,7 @@ const UI = {
   "sections": [],
   "slug": "mtg",
   "img": {
+    "logo": "img/logo.png",
     "hero": "img/hero.webp"
   }
 };
