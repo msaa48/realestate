@@ -321,7 +321,7 @@ if (IMG.hero) { const hr = document.querySelector(".hero"); hr.classList.add("ha
 // ===== موشن: اللوجو بيطلع من تحت + الكلام بيظهر كلمة كلمة =====
 (function () {
   const hr = document.querySelector(".hero");
-  if (IMG.logo) { const lg = document.createElement("img"); lg.className = "lg"; lg.src = IMG.logo; lg.alt = UI.short; lg.width = 220; lg.height = 250; hr.insertBefore(lg, hr.firstChild); const wm = hr.querySelector(".wm"); if (wm) wm.classList.add("off"); }
+  if (IMG.logo) { const lg = document.createElement("img"); lg.className = "lg"; lg.src = IMG.logo; lg.alt = UI.short; lg.width = 220; lg.height = UI.keepWm ? 168 : 250; hr.insertBefore(lg, hr.firstChild); const wm = hr.querySelector(".wm"); if (wm && !UI.keepWm) wm.classList.add("off"); }
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.4 });
   document.querySelectorAll("#ab, h2.s, .pc .tg, .pc h3").forEach(el => {

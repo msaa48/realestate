@@ -30,6 +30,7 @@ const SITE = {
 // ===== شكل الصفحة (مش بيتبعت للمساعد) =====
 // img: كل صورة متربطة باسم المشروع بالظبط زي ما هو في SITE
 const UI = {
+  "keepWm": true,
   "slug": "haraa",
   "short": "حراء",
   "sub": "للاستثمار والإنشاءات",
@@ -74,7 +75,7 @@ const UI = {
     "مول The Gate": "img/mall-the-gate.webp",
     "داون تاون مول": "img/downtown-mall.webp",
     "hero": "img/hero.gif",
-    "logo": "img/logo.webp",
+    "logo": "img/mark.webp",
     "clip": "img/clip.gif"
   }
 };
