@@ -37,10 +37,17 @@ $("demo").textContent = "نموذج تجريبي من إعدادي" + (SITE.prep
 document.body.insertBefore($("demo"), document.querySelector(".bar")); // تنبيه "نموذج تجريبي" في آخر الصفحة
 $("ab").textContent = SITE.about; $("ad").textContent = SITE.address;
 $("ca").href = "tel:" + SITE.phone; $("wl").href = "https://wa.me/" + SITE.whatsapp;
+// صورة بديلة بألوان الشركة للمشروع اللي لسه من غير صورة (رسمة مبنى مش صورة حقيقية)
+function ph() {
+  const v = UI.vars || {}, a = v.n || "#305040", b = v.n2 || "#1f3429", g = v.gd || "#d8a848";
+  let w = ""; [[150, 130, 90, 220], [250, 90, 110, 260], [370, 170, 70, 180]].forEach(r => { for (let y = r[1] + 20; y < r[1] + r[3] - 30; y += 34) for (let x = r[0] + 14; x < r[0] + r[2] - 18; x += 30) w += '<rect x="' + x + '" y="' + y + '" width="14" height="18"/>'; });
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><rect width="560" height="420" fill="url(#g)"/><g fill="' + g + '" fill-opacity=".9"><rect x="150" y="130" width="90" height="220"/><rect x="250" y="90" width="110" height="260"/><rect x="370" y="170" width="70" height="180"/><rect x="100" y="350" width="360" height="6"/></g><g fill="' + b + '">' + w + '</g></svg>';
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
 function cards(list, box) {
   list.forEach(p => {
     const d = document.createElement("article"); d.className = "pc";
-    if (IMG[p.name]) { const im = document.createElement("img"); im.src = IMG[p.name]; im.alt = p.name; im.loading = "lazy"; im.decoding = "async"; im.width = 560; im.height = 420; d.appendChild(im); }
+    { const im = document.createElement("img"); im.src = IMG[p.name] || ph(); im.alt = p.name; im.loading = "lazy"; im.decoding = "async"; im.width = 560; im.height = 420; d.appendChild(im); }
     if (p.tagline) { const t = document.createElement("p"); t.className = "tg"; t.textContent = p.tagline; d.appendChild(t); }
     const h = document.createElement("h3"); h.textContent = p.name; d.appendChild(h);
     if (UI.badges && (p.payment || p.delivery)) { const bx = document.createElement("div"); bx.className = "tb"; [p.payment, p.delivery].filter(Boolean).forEach(t => { const sp = document.createElement("span"); sp.textContent = t; bx.appendChild(sp); }); d.appendChild(bx); }

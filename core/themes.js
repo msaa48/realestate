@@ -60,8 +60,8 @@
   ];
   const ORDER = [
     "",
-    "main{display:flex;flex-direction:column}.pick{order:-3;margin-top:22px}",
-    "main{display:flex;flex-direction:column}.contact{order:-3;margin:22px 0 0}",
+    "",
+    "",
     "main{display:flex;flex-direction:column}.vid{order:9}.pick{order:8}.contact{order:10}"
   ];
   const DENS = [
