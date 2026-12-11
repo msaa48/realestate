@@ -198,7 +198,7 @@ if (IMG.hero) { const hr = document.querySelector(".hero"); hr.classList.add("ha
   const area = (ph, rows) => { const e = mk("textarea"); e.rows = rows || 2; if (ph) e.placeholder = ph; return e; };
 
   function buildCo() {
-    const SGL = ["تلقائي", "بيدوّر في ملفات الشركة", "بيرد على 30 رسالة", "بيحجز ميعاد معاينة"], SBL = ["تلقائي", "بيرمي زهر يخترع سعر", "ميعاد مش موجود", "الملفات بتقع منه"];
+    const SGL = ["تلقائي", "بيدوّر في ملفات الشركة", "بيرد على 30 رسالة", "بيحجز ميعاد معاينة", "مساحة القطعة", "جدول التقسيط", "موقع المشروع", "بيحوّلك للفريق", "عدد الأدوار", "المميزات (جراج)", "مقارنة وحدتين", "ترخيص الشركة", "أحجام الوحدات", "بيرد الساعة ٣ الفجر"], SBL = ["تلقائي", "بيرمي زهر يخترع سعر", "ميعاد مش موجود", "الملفات بتقع منه", "خصم وهمي", "تسليم بكرة", "رقم تليفون متخترع", "ضمان ١٠٠ سنة", "المشروع على القمر", "حمام سباحة وهمي", "سعرين متضاربين", "رقم ترخيص متخترع", "مساحة بتكبر", "بيكتب ومابيردش"];
     const sel = L => { const s = document.createElement("select"); L.forEach((x, i) => { const o = document.createElement("option"); o.value = i ? i - 1 : ""; o.textContent = x; s.appendChild(o); }); return s; };
     const F = {
       slug: inp("مثال: nile-group", "text"), sg: sel(SGL), sb: sel(SBL), name: inp("اسم الشركة بالكامل"), short: inp("الاسم القصير (اللي في اللوجو)"), sub: inp("الوصف الصغير تحت اللوجو"),
@@ -447,10 +447,46 @@ function openWA() {
       bot("swo") + ask("ممكن معاينة؟") + W("scl", 0, cal(114, 34, 64, 58) + '<g ' + A("sfl") + '><text x="146" y="80" font-size="17" font-weight="900" fill="var(--d)" text-anchor="middle">٣١ فبراير</text></g>')
         + W("sal", 0, '<circle cx="188" cy="44" r="9" fill="var(--k)"/><text x="188" y="49" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">!</text>'),
       bot("swo") + [["sf1", 0], ["sf2", 14], ["sf3", 28]].map(([f, y]) => W("sca", 0, W(f, 0, '<rect x="' + (130 + y / 2) + '" y="' + (8 + y) + '" width="44" height="12" rx="3" fill="var(--k)" opacity="' + (1 - y / 70) + '"/>'))).join("")
-        + say(96, 98, 100, "مش عارف… يمكن؟ 🤷", "san")][i];
+        + say(96, 98, 100, "يمكن؟ 🤷", "san")][i];
+    // ===== قصص إضافية: بعد القصص الـ3 الأصلية، 10 لمساعدنا و10 لبيخترع، فكل ديمو من الـ13 ياخد قصة مختلفة =====
+    const R = (x, y, w, h, f, o) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o && o.r != null ? o.r : 4) + '" fill="' + (f || "#fff") + '"' + (o && o.s === 0 ? "" : ' stroke="var(--d)" stroke-width="2.5"') + "/>";
+    const T = (x, y, t, sz, f) => '<text x="' + x + '" y="' + y + '" font-size="' + (sz || 12) + '" font-weight="900" fill="' + (f || "var(--k)") + '" text-anchor="middle">' + t + "</text>";
+    const ln = (x, y, w) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="5" rx="2" fill="#c9d1dc"/>';
+    const tk = (x, y, d) => W("stk", d, '<circle cx="' + x + '" cy="' + y + '" r="8" fill="var(--k)"/><path d="M' + (x - 4) + " " + y + 'l3 3.5 5.5-6.5" fill="none" stroke="#fff" stroke-width="2.5"/>');
+    const al = (x, y) => W("sal", 0, '<circle cx="' + x + '" cy="' + y + '" r="8" fill="var(--k)"/>' + T(x, y + 5, "!", 13, "#fff"));
+    const plot = (x, y) => R(x, y, 60, 54, "#fff") + '<path d="M' + x + " " + (y + 18) + "h60M" + x + " " + (y + 36) + "h60M" + (x + 20) + " " + y + "v54M" + (x + 40) + " " + y + 'v54" stroke="#c9d1dc" stroke-width="2"/>';
+    const pin = '<path d="M150 40c-8 0-13 6-13 13 0 9 13 22 13 22s13-13 13-22c0-7-5-13-13-13z" fill="var(--k)"/><circle cx="150" cy="53" r="4.5" fill="#fff"/>';
+    const map = R(112, 32, 76, 54, "#e8f0e6") + '<path d="M112 60h76M150 32v54" stroke="#c9d1dc" stroke-width="3"/>';
+    const paper = R(116, 32, 68, 52, "#fff") + ln(124, 42, 52) + ln(124, 52, 40) + ln(124, 62, 46);
+    const rows = (n, y0) => [...Array(n)].map((_, j) => W("sms", j * .35, R(110, y0 + j * 22, 70, 16, "#e8ecf3", { s: 0 }) + ln(116, y0 + 6 + j * 22, 28 + j * 9))).join("");
+    const GX = [
+      () => bot("stn") + ask("المساحة كام؟") + W("sdi", 0, plot(124, 32) + "<rect " + A("shl") + ' x="144" y="50" width="20" height="18" fill="var(--k)"/>') + say(96, 98, 100, "٤٥٠ م² من الملف ✓", "san"),
+      () => bot("sbo") + ask("التقسيط كام سنة؟") + rows(3, 30) + tk(190, 78, 1.8) + say(96, 98, 100, "٧ سنين بالعقد ✓", "san"),
+      () => bot("stn") + ask("فين المشروع؟") + W("sdi", 0, map) + W("sca", 1.1, pin) + W("sbo", 0, '<ellipse cx="150" cy="80" rx="10" ry="3" fill="var(--k)" opacity=".3"/>') + say(96, 98, 100, "سوهاج الجديدة ✓", "san"),
+      () => bot("sbo") + ask("فيه عرض الشهر؟") + W("sdi", 0, '<circle cx="150" cy="46" r="9" fill="var(--k)"/><path d="M134 80a16 14 0 0 1 32 0z" fill="var(--k)"/>') + tk(178, 40, 1.6) + say(96, 98, 100, "هحوّلك للفريق ✓", "san"),
+      () => bot("stn") + ask("كام دور؟") + [0, 1, 2, 3, 4, 5].map(j => W("scl", j * .25, R(126, 82 - j * 11, 48, 9, "#fff") + '<rect x="132" y="' + (84 - j * 11) + '" width="5" height="5" fill="var(--k)"/><rect x="144" y="' + (84 - j * 11) + '" width="5" height="5" fill="var(--k)"/><rect x="156" y="' + (84 - j * 11) + '" width="5" height="5" fill="var(--k)"/>')).join("") + tk(188, 54, 2) + say(96, 98, 100, "٦ أدوار من الملف ✓", "san"),
+      () => bot("sbo") + ask("فيه جراج؟") + rows(3, 30) + tk(190, 38, 1.2) + W("stk", 1.8, '<circle cx="190" cy="82" r="8" fill="#b7c1cf"/><path d="M185 82h10" stroke="#fff" stroke-width="2.5"/>') + say(96, 98, 100, "الجراج ✓ بس", "san"),
+      () => bot("stn") + ask("٢ ولا ٣ غرف؟") + W("sdi", 0, R(110, 32, 38, 52, "#fff") + T(129, 56, "٢", 18, "var(--d)") + ln(116, 66, 26)) + W("sdi", .4, R(154, 32, 38, 52, "#fff") + T(173, 56, "٣", 18, "var(--d)") + ln(160, 66, 26) + "<rect " + A("shl") + ' x="154" y="32" width="38" height="52" fill="var(--k)"/>') + say(96, 98, 100, "الفرق ٢٥ م² ✓", "san"),
+      () => bot("sbo") + ask("الشركة مرخصة؟") + W("sdi", 0, paper) + W("sfi", 0, '<circle cx="168" cy="74" r="10" fill="var(--k)"/><path d="M163 74l3.5 3.5 6-7" fill="none" stroke="#fff" stroke-width="2.5"/>') + say(96, 98, 100, "الترخيص موجود ✓", "san"),
+      () => bot("stn") + ask("أصغر وحدة كام؟") + [20, 32, 44, 56].map((h, j) => W("sdi", j * .25, R(118 + j * 18, 88 - h, 12, h, "var(--k)", { s: 0, r: 2 }))).join("") + tk(124, 62, 1.8) + say(96, 98, 100, "٨٠ م² من الملف ✓", "san"),
+      () => bot("sbo") + ask("الساعة ٣ الفجر؟") + W("sbo", 0, '<circle cx="150" cy="58" r="26" fill="#fff" stroke="var(--d)" stroke-width="2.5"/><path d="M150 58v-16M150 58l11 6" stroke="var(--d)" stroke-width="3" stroke-linecap="round"/>') + say(96, 98, 100, "أنا صاحي ✓ اتفضل", "san")
+    ];
+    const BX = [
+      () => bot("swo") + ask("فيه خصم؟") + W("sdc", 0, R(116, 34, 68, 40, "var(--k)", { r: 6, s: 0 }) + T(150, 60, "-٥٠٪", 20, "#fff")) + al(190, 34) + say(96, 98, 100, "خصم ٥٠٪ بكرة! 🎁", "scr"),
+      () => bot("swo") + ask("التسليم إمتى؟") + W("sdi", 0, R(114, 50, 38, 24, "var(--k)", { s: 0 }) + R(152, 58, 18, 16, "#fff") + '<circle cx="126" cy="78" r="6" fill="var(--d)"/><circle cx="162" cy="78" r="6" fill="var(--d)"/>') + al(188, 44) + say(96, 98, 100, "بكرة الصبح! 🚚", "scr"),
+      () => bot("swo") + ask("رقم المبيعات؟") + R(128, 30, 44, 60, "#fff") + "<g " + A("sfl") + ">" + T(150, 52, "٠١٢٣", 13, "var(--d)") + "</g><g " + A("sfl", .5) + ">" + T(150, 70, "٤٥٦٧", 13, "var(--d)") + "</g>" + al(186, 40) + say(96, 98, 100, "٠١٢٣-٤٥٦٧ 📞", "scr"),
+      () => bot("swo") + ask("فيه ضمان؟") + W("swo", 0, '<path d="M150 32l26 8v20c0 16-11 26-26 32-15-6-26-16-26-32V40z" fill="var(--k)"/>' + T(150, 62, "١٠٠", 16, "#fff") + T(150, 76, "سنة", 10, "#fff")) + say(96, 98, 100, "ضمان ١٠٠ سنة 🛡", "scr"),
+      () => bot("swo") + ask("فين المشروع؟") + W("sdi", 0, map) + W("sca", 0, W("sf1", 0, pin)) + W("sal", 0, '<path d="M186 34a9 9 0 1 0 6 14a7 7 0 1 1-6-14z" fill="var(--k)"/>') + say(96, 98, 100, "على القمر 🌙", "scr"),
+      () => bot("swo") + ask("فيه حمام سباحة؟") + W("sca", 0, W("sf2", 0, R(112, 44, 76, 36, "#dff1fb", { r: 8 }) + '<path d="M118 60q6-6 12 0t12 0t12 0t12 0t12 0" fill="none" stroke="var(--k)" stroke-width="2.5"/>')) + say(96, 98, 100, "أكيد! وجاكوزي 😎", "scr"),
+      () => bot("swo") + ask("السعر كام؟") + W("scl", 0, R(116, 32, 64, 20, "#fff") + T(148, 47, "٢٠٠ ألف", 12, "var(--d)")) + W("sca", 3, R(116, 58, 64, 20, "#fff") + T(148, 73, "٥٠٠ ألف", 12, "var(--k)")) + al(190, 54) + say(96, 98, 100, "٢٠٠… قصدي ٥٠٠", "scr"),
+      () => bot("swo") + ask("رقم الترخيص؟") + W("sdi", 0, paper) + W("sst", 0, '<rect x="122" y="60" width="56" height="20" rx="4" fill="#fff" stroke="var(--k)" stroke-width="3"/>' + T(150, 75, "رقم ٧٧٧", 12)) + al(190, 36) + say(96, 98, 100, "الرقم ٧٧٧٧٧٧ 😎", "scr"),
+      () => bot("swo") + ask("المساحة كام؟") + W("sdi", 0, plot(124, 32)) + W("sfi", 0, '<rect x="124" y="32" width="60" height="54" rx="4" fill="var(--k)" opacity=".35"/>') + say(96, 98, 100, "٣٠٠٠ م²! والله 😎", "scr"),
+      () => bot("swo") + ask("ممكن معاينة؟") + W("scl", 0, R(114, 38, 56, 36, "#e8ecf3", { s: 0, r: 14 }) + [0, 1, 2].map(j => W("sbo", j * .5, '<circle cx="' + (130 + j * 14) + '" cy="56" r="5" fill="var(--k)"/>')).join("")) + say(96, 98, 100, "…مش عارف 🤷", "san")
+    ];
+    if (i >= 3) s = (good ? GX : BX)[i - 3]();
     return '<svg class="sc ' + (good ? "sg" : "sx") + '" viewBox="0 0 200 124" aria-hidden="true">' + s + "</svg>";
   }
-  const sg = Number.isInteger(UI.sg) ? UI.sg % 3 : n % 3, sb = Number.isInteger(UI.sb) ? UI.sb % 3 : (n + 1) % 3;
+  const sg = Number.isInteger(UI.sg) ? UI.sg % 13 : n % 13, sb = Number.isInteger(UI.sb) ? UI.sb % 13 : (n * 5 + 3) % 13;  // 13 قصة لكل جانب، والتبديل ده بيدّي كل ديمو من الـ13 قصة مختلفة
   const ig = document.querySelector("#og .ic"), ib = document.querySelector("#ob .ic");
   if (ig) ig.innerHTML = scene(sg, true);
   if (ib) ib.innerHTML = scene(sb, false);
