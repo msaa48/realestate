@@ -72,7 +72,12 @@ const UI = {
   "slug": "ebny",
   "img": {
     "logo": "img/logo.png",
-    "hero": "img/hero.webp"
+    "hero": "img/hero.webp",
+    "أزاليا ريزورت": "img/ebny-azalia-resort-1.jpg",
+    "كنان": "img/ebny-kenan-1.jpg",
+    "جرين أفينيو": "img/ebny-greene-avenue-1.jpg",
+    "مول أزاليا": "img/ebny-azalia-mall-1.jpg",
+    "ويست واي": "img/ebny-west-way-1.jpg"
   },
   "css": "@import url(https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap);body{background-color:var(--bg);background-image:radial-gradient(#00000026 1px,transparent 1.5px);background-size:16px 16px}.hero .wm{background:none;-webkit-background-clip:border-box;color:transparent;-webkit-text-stroke:2px var(--gd);font-size:4.8rem}body{font-family:Amiri,serif;font-size:1.05rem}.btn,.pc,.pick,.contact,.pt,.opt{border-radius:0}h2.s{border:0;border-bottom:1px solid var(--gd);padding:0 0 6px;text-align:center}.hero{padding-top:76px;padding-bottom:88px}.hero .wm{font-size:5rem}h2.s{font-size:1.6rem;margin:44px 0 18px}.pc{padding:26px}.contact{padding:28px}.bar{background:none;box-shadow:none;justify-content:center;gap:10px}.bar a,.bar button{flex:none;border-radius:30px;padding:10px 20px;box-shadow:0 4px 14px #0005}.pc{background:transparent;color:inherit;border:2px solid currentColor;border-radius:0;box-shadow:6px 6px 0 currentColor}.pc h3{color:inherit}.pc .tb span{color:inherit;border-color:currentColor}.pc img{border-radius:0}.pc summary{background:var(--gd);color:var(--n2)}",
   "theme": 6

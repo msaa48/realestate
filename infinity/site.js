@@ -39,6 +39,7 @@ const UI = {
     "lt": "#f8f4e8"
   },
   "img": {
+    "كاسل مول": "img/infinity-castle-mall-1.jpg",
     "جودلاين مول": "img/goodline-mall.webp",
     "hero": "img/hero.webp"
   }
