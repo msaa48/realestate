@@ -212,3 +212,15 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
 .rx .cash{animation:rxC 1.6s ease-in-out infinite}@keyframes rxC{50%{transform:scale(1.35)}}
 .rx .st{animation:rxP 1.3s steps(2) infinite}
 @media (prefers-reduced-motion:reduce){.rb,.rb *{animation:none!important}}
+
+/* روبوتات بتترسم */
+.pick .opt .ic{width:104px!important;height:104px!important;border-radius:0!important;animation:none!important}
+.pk1 .opt .ic,.pk4 .opt .ic,.pk5 .opt .ic,.pk6 .opt .ic{width:84px!important;height:84px!important}
+.rb{animation:none!important}
+.rb .dw{fill:transparent;stroke-width:var(--sw);stroke-dasharray:var(--L,80);stroke-dashoffset:var(--L,80);animation:dw var(--t) ease-in-out infinite;animation-delay:var(--d)}
+.rg .dw{stroke:#1b9a55}.rx .dw{stroke:var(--r)}
+.rb .ac{stroke:var(--gd)!important}.rb .gr{stroke:var(--n)!important;opacity:.35}.rb .tk{stroke:var(--gd)!important}
+.rg .fl{--f:#1b9a5522}.rx .fl{--f:#d32f2f1f}.rb .pp{--f:var(--gd)}.rb .ey{--f:currentColor}.rg .ey{color:#1b9a55}.rx .ey{color:var(--r)}
+@keyframes dw{0%{stroke-dashoffset:var(--L,80);fill:transparent;opacity:1}30%{stroke-dashoffset:0;fill:transparent}42%,72%{stroke-dashoffset:0;fill:var(--f,transparent);opacity:1}86%,100%{stroke-dashoffset:0;fill:var(--f,transparent);opacity:0}}
+.rx .sp{animation-name:dw,jit}@keyframes jit{50%{transform:translateX(1px)}}
+@media (prefers-reduced-motion:reduce){.rb .dw{animation:none!important;stroke-dashoffset:0;fill:var(--f,transparent)}}

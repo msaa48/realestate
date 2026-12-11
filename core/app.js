@@ -1,4 +1,4 @@
-const TPL = "</head>\n<body>\n<div class=\"demo\" id=\"demo\"></div>\n<div class=\"nav\">{{LOGO}}<a href=\"#pj0\">مشروعاتنا</a><a href=\"#ct\">تواصل</a></div>\n<section class=\"hero\">\n  {{WM}}{{MOTTO}}\n  <p id=\"ab\"></p>\n  <button class=\"btn\" id=\"hc\">اسأل المساعد</button> <a class=\"btn o\" id=\"hw\" target=\"_blank\" rel=\"noopener\">واتساب</a>\n  <div class=\"chips\">{{CHIPS}}</div>\n</section>\n<main>\n  <section class=\"vid\" id=\"vd\"><img alt=\"لقطات من مشروعات {{SHORT}}\" width=\"200\" height=\"115\" loading=\"lazy\" decoding=\"async\"></section>\n  <h2 class=\"s\" id=\"pj0\">{{PJT}}</h2><div id=\"pj\"></div>{{SECTIONS}}\n  <section class=\"pick\" id=\"pk\">\n    <h2>جرّب الفرق</h2>\n    <div class=\"grid\">\n      <button class=\"opt good\" id=\"og\"><i class=\"ic\"><svg class=\"rb rg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><line x1=\"32\" y1=\"4\" x2=\"32\" y2=\"12\" class=\"st\"/><circle class=\"ant\" cx=\"32\" cy=\"4\" r=\"3.5\"/><rect class=\"hd\" x=\"14\" y=\"12\" width=\"36\" height=\"26\" rx=\"9\"/><g class=\"ey\"><rect x=\"22\" y=\"20\" width=\"6\" height=\"7\" rx=\"3\"/><rect x=\"36\" y=\"20\" width=\"6\" height=\"7\" rx=\"3\"/></g><path class=\"mo\" d=\"M26 31q6 4 12 0\"/><rect class=\"bd\" x=\"20\" y=\"40\" width=\"24\" height=\"18\" rx=\"6\"/><g class=\"doc\"><rect x=\"26\" y=\"43\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M28.5 47h7M28.5 50h7M28.5 53h4\"/></g><path class=\"arm wv\" d=\"M44 44q8 -2 10 -10\"/><path class=\"arm\" d=\"M20 44q-6 4 -7 10\"/></svg></i><b>مساعدنا</b><small>بيرد من بيانات الشركة بس</small><em class=\"go\">جرّبه</em></button>\n      <button class=\"opt bad\" id=\"ob\"><i class=\"ic\"><svg class=\"rb rx\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path class=\"st\" d=\"M32 12l-3 -4 5 -2 -3 -4\"/><g class=\"sp\"><path d=\"M10 10l4 4M14 10l-4 4\"/><path d=\"M52 8l3 3M55 8l-3 3\"/></g><text class=\"q\" x=\"50\" y=\"30\">?</text><text class=\"q q2\" x=\"8\" y=\"34\">?</text><rect class=\"hd\" x=\"14\" y=\"12\" width=\"36\" height=\"26\" rx=\"4\"/><g class=\"ey\"><g class=\"e1\"><circle cx=\"25\" cy=\"23\" r=\"4\"/><path d=\"M25 19v4h3\"/></g><g class=\"e2\"><circle cx=\"39\" cy=\"23\" r=\"4\"/><path d=\"M39 19v4h3\"/></g></g><path class=\"mo\" d=\"M24 32l4 -2 4 2 4 -2 4 2\"/><rect class=\"bd\" x=\"20\" y=\"40\" width=\"24\" height=\"18\" rx=\"3\"/><text class=\"cash\" x=\"32\" y=\"54\">$</text><path class=\"arm\" d=\"M44 44l6 4 -2 6\"/><path class=\"arm\" d=\"M20 44l-6 -4 -2 6\"/></svg></i><b>مساعد بيخترع</b><small>أسعار ومواعيد من دماغه</small><span class=\"tag\">⚠ مثال غلط · وهمي</span></button>\n    </div>\n  </section>\n  <section class=\"contact\" id=\"ct\">\n    <h2 style=\"margin-bottom:8px\">تواصل معنا</h2>\n    <p id=\"ad\" style=\"margin-bottom:10px\"></p>\n    <input id=\"cn\" placeholder=\"الاسم\" autocomplete=\"name\">\n    <input id=\"cp\" placeholder=\"رقم التليفون\" inputmode=\"tel\" autocomplete=\"tel\">\n    <textarea id=\"cq\" rows=\"3\" placeholder=\"الاستفسار\"></textarea>\n    <button class=\"btn wa\" id=\"fs\" style=\"width:100%\">ابعت على واتساب</button>\n    <p style=\"margin-top:8px;font-size:.8rem;opacity:.8\">الرسالة بتتفتح على واتساب الشركة وإنت اللي بتبعتها.</p>\n    <a class=\"btn o\" id=\"ca\" style=\"margin-top:10px\">اتصل بنا</a>{{CALLS}}<a id=\"wl\" style=\"display:none\"></a>\n  </section>\n  <div style=\"text-align:center;padding:4px 0 14px\"><button id=\"dv\" aria-label=\"dev\">⚙</button></div>\n</main>\n<div class=\"bar\"><a class=\"c\" id=\"bc\">اتصل</a><a class=\"w\" id=\"bw\" target=\"_blank\" rel=\"noopener\">واتساب</a><button class=\"a\" id=\"ba\">اسأل المساعد</button></div>\n\n<div id=\"dp\" role=\"dialog\">\n  <div class=\"dh\"><b>لوحة المطوّر: مفاتيح الذكاء الاصطناعي</b><button id=\"dx\" aria-label=\"إغلاق\">×</button></div>\n  <div class=\"db\">\n    <div id=\"dl\">\n      <input id=\"dpw\" type=\"password\" placeholder=\"كلمة السر\" autocomplete=\"current-password\">\n      <button class=\"btn\" id=\"dgo\" style=\"margin-top:10px;width:100%\">دخول</button>\n    </div>\n    <div id=\"dm\" style=\"display:none\">\n      <div id=\"dk\" style=\"display:grid;gap:8px\"></div>\n    </div>\n    <div class=\"msg\" id=\"dg\"></div>\n  </div>\n</div>\n\n<div id=\"panel\" role=\"dialog\">\n  <div class=\"ph good\" id=\"ph\"><b id=\"pt\"></b><button id=\"cl\" aria-label=\"إغلاق\">×</button></div>\n  <div id=\"warn\">⚠ ده مثال لنظام غلط: الأسعار والمواعيد اللي بيقولها وهمية ومش أسعار {{OF}}. الشركة ماقالتش أي حاجة منها.</div>\n  <div id=\"msgs\"></div>\n  <div class=\"pf\">\n    <div class=\"row\" id=\"info\">\n      <input id=\"nm\" placeholder=\"اسمك (اختياري)\" autocomplete=\"name\">\n      <input id=\"tl\" placeholder=\"تليفونك (اختياري)\" inputmode=\"tel\" autocomplete=\"tel\">\n    </div>\n    <div class=\"row\">\n      <input id=\"in\" placeholder=\"اكتب سؤالك...\">\n      <button class=\"btn\" id=\"sd\">إرسال</button>\n    </div>\n    <button class=\"btn wa\" id=\"wa\">ابعت على واتساب</button>\n  </div>\n</div>";
+const TPL = "</head>\n<body>\n<div class=\"demo\" id=\"demo\"></div>\n<div class=\"nav\">{{LOGO}}<a href=\"#pj0\">مشروعاتنا</a><a href=\"#ct\">تواصل</a></div>\n<section class=\"hero\">\n  {{WM}}{{MOTTO}}\n  <p id=\"ab\"></p>\n  <button class=\"btn\" id=\"hc\">اسأل المساعد</button> <a class=\"btn o\" id=\"hw\" target=\"_blank\" rel=\"noopener\">واتساب</a>\n  <div class=\"chips\">{{CHIPS}}</div>\n</section>\n<main>\n  <section class=\"vid\" id=\"vd\"><img alt=\"لقطات من مشروعات {{SHORT}}\" width=\"200\" height=\"115\" loading=\"lazy\" decoding=\"async\"></section>\n  <h2 class=\"s\" id=\"pj0\">{{PJT}}</h2><div id=\"pj\"></div>{{SECTIONS}}\n  <section class=\"pick\" id=\"pk\">\n    <h2>جرّب الفرق</h2>\n    <div class=\"grid\">\n      <button class=\"opt good\" id=\"og\"><i class=\"ic\"></i><b>مساعدنا</b><small>بيرد من بيانات الشركة بس</small><em class=\"go\">جرّبه</em></button>\n      <button class=\"opt bad\" id=\"ob\"><i class=\"ic\"></i><b>مساعد بيخترع</b><small>أسعار ومواعيد من دماغه</small><span class=\"tag\">⚠ مثال غلط · وهمي</span></button>\n    </div>\n  </section>\n  <section class=\"contact\" id=\"ct\">\n    <h2 style=\"margin-bottom:8px\">تواصل معنا</h2>\n    <p id=\"ad\" style=\"margin-bottom:10px\"></p>\n    <input id=\"cn\" placeholder=\"الاسم\" autocomplete=\"name\">\n    <input id=\"cp\" placeholder=\"رقم التليفون\" inputmode=\"tel\" autocomplete=\"tel\">\n    <textarea id=\"cq\" rows=\"3\" placeholder=\"الاستفسار\"></textarea>\n    <button class=\"btn wa\" id=\"fs\" style=\"width:100%\">ابعت على واتساب</button>\n    <p style=\"margin-top:8px;font-size:.8rem;opacity:.8\">الرسالة بتتفتح على واتساب الشركة وإنت اللي بتبعتها.</p>\n    <a class=\"btn o\" id=\"ca\" style=\"margin-top:10px\">اتصل بنا</a>{{CALLS}}<a id=\"wl\" style=\"display:none\"></a>\n  </section>\n  <div style=\"text-align:center;padding:4px 0 14px\"><button id=\"dv\" aria-label=\"dev\">⚙</button></div>\n</main>\n<div class=\"bar\"><a class=\"c\" id=\"bc\">اتصل</a><a class=\"w\" id=\"bw\" target=\"_blank\" rel=\"noopener\">واتساب</a><button class=\"a\" id=\"ba\">اسأل المساعد</button></div>\n\n<div id=\"dp\" role=\"dialog\">\n  <div class=\"dh\"><b>لوحة المطوّر: مفاتيح الذكاء الاصطناعي</b><button id=\"dx\" aria-label=\"إغلاق\">×</button></div>\n  <div class=\"db\">\n    <div id=\"dl\">\n      <input id=\"dpw\" type=\"password\" placeholder=\"كلمة السر\" autocomplete=\"current-password\">\n      <button class=\"btn\" id=\"dgo\" style=\"margin-top:10px;width:100%\">دخول</button>\n    </div>\n    <div id=\"dm\" style=\"display:none\">\n      <div id=\"dk\" style=\"display:grid;gap:8px\"></div>\n    </div>\n    <div class=\"msg\" id=\"dg\"></div>\n  </div>\n</div>\n\n<div id=\"panel\" role=\"dialog\">\n  <div class=\"ph good\" id=\"ph\"><b id=\"pt\"></b><button id=\"cl\" aria-label=\"إغلاق\">×</button></div>\n  <div id=\"warn\">⚠ ده مثال لنظام غلط: الأسعار والمواعيد اللي بيقولها وهمية ومش أسعار {{OF}}. الشركة ماقالتش أي حاجة منها.</div>\n  <div id=\"msgs\"></div>\n  <div class=\"pf\">\n    <div class=\"row\" id=\"info\">\n      <input id=\"nm\" placeholder=\"اسمك (اختياري)\" autocomplete=\"name\">\n      <input id=\"tl\" placeholder=\"تليفونك (اختياري)\" inputmode=\"tel\" autocomplete=\"tel\">\n    </div>\n    <div class=\"row\">\n      <input id=\"in\" placeholder=\"اكتب سؤالك...\">\n      <button class=\"btn\" id=\"sd\">إرسال</button>\n    </div>\n    <button class=\"btn wa\" id=\"wa\">ابعت على واتساب</button>\n  </div>\n</div>";
 // ===== القالب المشترك لكل الشركات: متعدلش هنا عشان شركة واحدة =====
 // بيانات الشركة في <فولدر الشركة>/site.js (SITE + UI + FAKE) والصور في <فولدر الشركة>/img/
 (function () {
@@ -417,6 +417,64 @@ function openWA() {
   let n = L.indexOf(UI.slug);
   if (n < 0) { n = 0; for (const c of String(UI.slug || SITE.name)) n = (n * 31 + c.charCodeAt(0)) % 997; }
   const p = $("pk"); if (p) p.classList.add("pk" + (n % 7), "gm" + (n % 6), "bm" + ((n * 5 + 2) % 6));
+  // روبوتات بتترسم وتختفي وتتعاد. كل ديمو له تركيبة خاصة (n للصح، n+13 للغلط)
+  function robot(k, good) {
+    let x = (k * 7 + 3) % 400; const pick = m => { const v = x % m; x = Math.floor(x / m); return v; };
+    const H = pick(5), E = pick(5), A = pick(4), B = pick(4), P = k % 3, sw = 2.4 + (k % 3) * .4;
+    let o = [], d = 0;
+    const s = (tag, at, cls) => { o.push("<" + tag + ' class="dw ' + (cls || "") + '" style="--d:' + (d += .12).toFixed(2) + 's" ' + at + "/>"); };
+    // الرأس
+    [() => s("rect", 'x="16" y="16" width="32" height="24" rx="8"', "fl"),
+     () => s("circle", 'cx="32" cy="28" r="14"', "fl"),
+     () => s("path", 'd="M20 16h24l6 12-6 12H20l-6-12z"', "fl"),
+     () => s("rect", 'x="14" y="16" width="36" height="24" rx="3"', "fl"),
+     () => s("path", 'd="M18 40V26a14 12 0 0 1 28 0v14z"', "fl")][H]();
+    // الإريال
+    [() => { s("path", 'd="M32 16V8"'); s("circle", 'cx="32" cy="6" r="2.5"', "ac"); },
+     () => { s("path", 'd="M24 17l-4-8M40 17l4-8"'); s("circle", 'cx="20" cy="8" r="2"', "ac"); s("circle", 'cx="44" cy="8" r="2"', "ac"); },
+     () => { s("path", 'd="M14 24h-4v8h4M50 24h4v8h-4"'); },
+     () => { s("path", 'd="M32 16v-5M25 9h14"', "ac"); }][A]();
+    // العينين
+    if (good) [() => { s("circle", 'cx="26" cy="27" r="3"', "ey"); s("circle", 'cx="38" cy="27" r="3"', "ey"); },
+     () => s("rect", 'x="21" y="24" width="22" height="7" rx="3.5"', "ey"),
+     () => { s("path", 'd="M23 28q3-4 6 0M35 28q3-4 6 0"'); },
+     () => { s("rect", 'x="22" y="23" width="7" height="7" rx="1"', "ey"); s("rect", 'x="35" y="23" width="7" height="7" rx="1"', "ey"); },
+     () => { s("circle", 'cx="26" cy="27" r="4"'); s("circle", 'cx="38" cy="27" r="4"'); s("circle", 'cx="26" cy="27" r="1.2"', "ey"); s("circle", 'cx="38" cy="27" r="1.2"', "ey"); }][E]();
+    else [() => { s("path", 'd="M23 24l6 6M29 24l-6 6M35 24l6 6M41 24l-6 6"'); },
+     () => { s("path", 'd="M26 27m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 27m-4 0a4 4 0 1 0 8 0"', "sp"); },
+     () => { s("circle", 'cx="26" cy="27" r="2"', "ey"); s("circle", 'cx="38" cy="27" r="4.5"'); },
+     () => { s("path", 'd="M22 25l7 3M42 25l-7 3"'); s("circle", 'cx="26" cy="30" r="1.5"', "ey"); s("circle", 'cx="38" cy="30" r="1.5"', "ey"); },
+     () => { s("path", 'd="M22 27h7M35 27h7M25 24v6M39 24v6"', "sp"); }][E]();
+    // البُق
+    s("path", good ? ['d="M27 34q5 4 10 0"', 'd="M28 35h8"', 'd="M26 33q6 6 12 0"'][P] : ['d="M25 35l3-2 3 2 3-2 3 2"', 'd="M27 36q5-4 10 0"', 'd="M26 34h12"'][P]);
+    // الجسم
+    [() => s("rect", 'x="21" y="43" width="22" height="15" rx="5"', "fl"),
+     () => s("path", 'd="M19 58l3-15h20l3 15z"', "fl"),
+     () => s("ellipse", 'cx="32" cy="50" rx="12" ry="8"', "fl"),
+     () => s("rect", 'x="20" y="43" width="24" height="15" rx="2"', "fl")][B]();
+    // الرجلين أو العجل
+    [() => s("path", 'd="M26 58v4M38 58v4"'), () => { s("circle", 'cx="26" cy="60" r="2.5"'); s("circle", 'cx="38" cy="60" r="2.5"'); }, () => s("path", 'd="M22 61h20"', "ac")][P]();
+    // المشهد
+    if (good) {
+      s("path", 'd="M43 47q7-3 9-9"'); s("path", 'd="M21 47q-6 3-7 9"');
+      [() => { s("rect", 'x="48" y="28" width="11" height="13" rx="1.5"', "pp"); s("path", 'd="M50.5 32h6M50.5 35h6M50.5 38h4"'); },
+       () => { s("path", 'd="M47 38l6-6 6 6v6H47z"', "pp"); s("path", 'd="M52 44v-4h2v4"'); },
+       () => { s("path", 'd="M46 20h14v9h-8l-3 3v-3h-3z"', "pp"); s("path", 'd="M49 25l2 2 4-4"'); }][P]();
+      s("path", 'd="M8 41l2 2 4-4"', "tk");
+    } else {
+      s("path", 'd="M43 47l7-5 2 4"'); s("path", 'd="M21 47l-7-5-2 4"');
+      [() => { s("rect", 'x="48" y="34" width="10" height="10" rx="2"', "pp"); s("circle", 'cx="51" cy="37" r=".8"', "ey"); s("circle", 'cx="55" cy="41" r=".8"', "ey"); },
+       () => { s("circle", 'cx="54" cy="36" r="6"', "pp"); s("path", 'd="M54 32v8M51.5 34h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"'); },
+       () => { s("path", 'd="M46 18l4 4M50 18l-4 4M56 30l3 3M59 30l-3 3"', "sp"); s("path", 'd="M53 40v1M53 37a2 2 0 1 0-2-2"'); }][P]();
+      s("path", 'd="M8 12q2-4 4 0t4 0"', "tk"); s("path", 'd="M6 40a2.5 2.5 0 1 1 3 2.5v2M9 48v.5"', "tk");
+    }
+    s("path", 'd="M4 63h56"', "gr");
+    return '<svg class="rb ' + (good ? "rg" : "rx") + '" viewBox="0 0 64 66" style="--sw:' + sw + ';--t:' + (5.5 + (k % 4) * .6).toFixed(1) + 's" aria-hidden="true">' + o.join("") + "</svg>";
+  }
+  const ig = document.querySelector("#og .ic"), ib = document.querySelector("#ob .ic");
+  if (ig) ig.innerHTML = robot(n % 400, true);
+  if (ib) ib.innerHTML = robot((n + 13) % 400, false);
+  document.querySelectorAll(".rb .dw").forEach(e => { let L = 60; try { L = Math.ceil(e.getTotalLength()) + 2; } catch (_) {} e.style.setProperty("--L", L); });
 })();
 $("ob").onclick = () => openChat("bad");
 $("og").onclick = () => openChat("good");
