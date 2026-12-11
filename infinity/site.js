@@ -44,6 +44,7 @@ const UI = {
     "hero": "img/hero.webp"
   }
 };
+UI.css = (UI.css || "") + "body{padding-bottom:96px}.bar a,.bar button{white-space:nowrap;padding-inline:6px}.bar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}@media (prefers-reduced-motion:reduce){.bar *{animation:none!important}}.bar a,.bar button,.btn{border-radius:18px;letter-spacing:.02em}.bar a,.bar button{box-shadow:0 4px 0 #0004;margin-bottom:2px}.btn:not(.o){box-shadow:0 4px 0 #0004}@keyframes mo2{50%{transform:scale(1.04)}}.bar a,.bar button{animation:mo2 3s ease-in-out infinite}.bar a,.bar button,.btn{transition:transform .15s,filter .15s}.bar a:active,.bar button:active,.btn:active{transform:translateY(2px);filter:brightness(.9)}";  // شكل الأزرار والحركة (تصميم أزرار رقم 18)
 
 // ===== ردود المساعد اللي بيخترع (أرقام وهمية مقصودة) =====
 const FAKE = {

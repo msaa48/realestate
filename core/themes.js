@@ -41,9 +41,9 @@
   ];
   const BAR = [
     "",
-    ".bar{background:none;box-shadow:none;justify-content:center;gap:10px}.bar a,.bar button{flex:none;border-radius:30px;padding:10px 20px;box-shadow:0 4px 14px #0005}",
+    ".bar{background:var(--bg);border-top:1px solid #0002;box-shadow:0 -4px 14px #0002;gap:6px}",
     ".bar{background:#fff;box-shadow:none;border-top:3px solid var(--gd)}.bar .c{background:var(--n);color:#fff}",
-    ".bar{flex-direction:column;inset:auto 10px 14px auto;width:auto;background:none;box-shadow:none}.bar a,.bar button{flex:none;border-radius:50%;width:58px;height:58px;padding:0;display:flex;align-items:center;justify-content:center;font-size:.72rem;box-shadow:0 4px 14px #0006}"
+    ".bar{background:#000c;backdrop-filter:blur(10px);box-shadow:none;padding-top:7px}"
   ];
   const MAIN = [
     "",
@@ -69,6 +69,37 @@
     "body{line-height:1.5}.hero{padding-top:28px;padding-bottom:30px}.hero .wm{font-size:3rem}h2.s{font-size:1.05rem;margin:16px 0 8px}.pc{padding:12px}.pc h3{font-size:1.2rem}",
     ".hero{padding-top:76px;padding-bottom:88px}.hero .wm{font-size:5rem}h2.s{font-size:1.6rem;margin:44px 0 18px}.pc{padding:26px}.contact{padding:28px}"
   ];
+  // ===== أزرار الشريط والمساعد: 5 أشكال × 4 تعبئات = 20 شكل، و10 حركات × 2 ضغطة = 20 حركة (كل تصميم ليه تركيبة خاصة) =====
+  const BSH = [
+    ".bar a,.bar button,.btn{border-radius:999px}",
+    ".bar a,.bar button,.btn{border-radius:12px}",
+    ".bar a,.bar button,.btn{border-radius:0}",
+    ".bar a,.bar button,.btn{border-radius:0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}",
+    ".bar a,.bar button,.btn{border-radius:18px;letter-spacing:.02em}"
+  ];
+  const BFL = [
+    "",
+    ".bar .c{background:linear-gradient(135deg,#fff,#dfe3e8)}.bar .w{background:linear-gradient(135deg,#34e47c,#119a47);color:#fff}.bar .a,.btn:not(.o):not(.wa){background-image:linear-gradient(160deg,#ffffff55,transparent 60%)}",
+    ".bar a,.bar button{box-shadow:3px 3px 0 #ffffff59}.btn:not(.o){box-shadow:3px 3px 0 #0006}",
+    ".bar a,.bar button{box-shadow:0 4px 0 #0004;margin-bottom:2px}.btn:not(.o){box-shadow:0 4px 0 #0004}"
+  ];
+  const MA = [
+    "",
+    "@keyframes mo1{50%{box-shadow:0 0 0 7px #ffffff40}}.bar .a{animation:mo1 2s infinite}",
+    "@keyframes mo2{50%{transform:scale(1.04)}}.bar a,.bar button{animation:mo2 3s ease-in-out infinite}",
+    "@keyframes mo3{to{transform:translateX(100%)}}.bar .a{position:relative;overflow:hidden}.bar .a:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff8 50%,transparent 70%);transform:translateX(-100%);animation:mo3 2.6s infinite}",
+    "@keyframes mo4{50%{transform:translateY(-4px)}}.bar .a{animation:mo4 2.4s ease-in-out infinite}",
+    "@keyframes mo5{0%,80%,100%{transform:none}84%{transform:rotate(-3deg)}88%{transform:rotate(3deg)}92%{transform:rotate(-2deg)}96%{transform:rotate(2deg)}}.bar .a{animation:mo5 4s infinite}",
+    "@keyframes mo6{50%{box-shadow:0 0 16px 2px var(--gd)}}.bar .a{animation:mo6 2.2s ease-in-out infinite}",
+    "@keyframes mo7{from{transform:translateY(120%);opacity:0}}.bar a,.bar button{animation:mo7 .6s both}.bar a:nth-child(2){animation-delay:.12s}.bar button{animation-delay:.24s}",
+    "@keyframes mo8{0%,60%,100%{transform:none}20%{transform:scale(1.08)}40%{transform:scale(.98)}}.bar .w{animation:mo8 2.4s infinite}",
+    "@keyframes mo9{to{background-position:200% 0}}.bar .a{background-size:200%;background-image:linear-gradient(90deg,var(--gd),#fff9,var(--gd));animation:mo9 3s linear infinite}"
+  ];
+  const MP = [
+    ".bar a:active,.bar button:active,.btn:active{transform:scale(.94)}",
+    ".bar a,.bar button,.btn{transition:transform .15s,filter .15s}.bar a:active,.bar button:active,.btn:active{transform:translateY(2px);filter:brightness(.9)}"
+  ];
+  const BASE = "body{padding-bottom:96px}.bar a,.bar button{white-space:nowrap;padding-inline:6px}.bar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}@media (prefers-reduced-motion:reduce){.bar *{animation:none!important}}";
   const SIZES = [NAV.length, HERO.length, SHAPE.length, CARD.length, BAR.length, MAIN.length, SKIN.length, ORDER.length, DENS.length];
   // عشوائية ثابتة (نفس الأرقام كل مرة)
   let seed = 20261210;
@@ -84,9 +115,12 @@
   }
   window.THEMES = {
     count: LIST.length,
+    // الأزرار والحركة بس (للديموهات اللي ليها تصميمها الخاص ومش عايزين نغيّر شكلها)
+    btn(i) { const u = (i * 7) % 20, q = (i * 3 + 1) % 20; return BASE + BSH[u % 5] + BFL[Math.floor(u / 5)] + MA[q % 10] + MP[Math.floor(q / 10)]; },
     css(i) {
       const [n, h, s, c, b, m, k, o, d] = LIST[i];
-      return (FONT[s] ? "@import url(https://fonts.googleapis.com/css2?family=" + FONT[s] + "&display=swap);" : "") + NAV[n] + SKIN[k] + HERO[h] + SHAPE[s] + MAIN[m] + ORDER[o] + DENS[d] + BAR[b] + CARD[c];
+      const u = (i * 7) % 20, q = (i * 3 + 1) % 20;   // تبديل ثابت: مفيش تصميمين ليهم نفس شكل الزرار ولا نفس الحركة
+      return (FONT[s] ? "@import url(https://fonts.googleapis.com/css2?family=" + FONT[s] + "&display=swap);" : "") + NAV[n] + SKIN[k] + HERO[h] + SHAPE[s] + MAIN[m] + ORDER[o] + DENS[d] + BAR[b] + CARD[c] + BASE + BSH[u % 5] + BFL[Math.floor(u / 5)] + MA[q % 10] + MP[Math.floor(q / 10)];
     }
   };
 })();
