@@ -198,8 +198,10 @@ if (IMG.hero) { const hr = document.querySelector(".hero"); hr.classList.add("ha
   const area = (ph, rows) => { const e = mk("textarea"); e.rows = rows || 2; if (ph) e.placeholder = ph; return e; };
 
   function buildCo() {
+    const SGL = ["تلقائي", "بيدوّر في ملفات الشركة", "بيرد على 30 رسالة", "بيحجز ميعاد معاينة"], SBL = ["تلقائي", "بيرمي زهر يخترع سعر", "ميعاد مش موجود", "الملفات بتقع منه"];
+    const sel = L => { const s = document.createElement("select"); L.forEach((x, i) => { const o = document.createElement("option"); o.value = i ? i - 1 : ""; o.textContent = x; s.appendChild(o); }); return s; };
     const F = {
-      slug: inp("مثال: nile-group", "text"), name: inp("اسم الشركة بالكامل"), short: inp("الاسم القصير (اللي في اللوجو)"), sub: inp("الوصف الصغير تحت اللوجو"),
+      slug: inp("مثال: nile-group", "text"), sg: sel(SGL), sb: sel(SBL), name: inp("اسم الشركة بالكامل"), short: inp("الاسم القصير (اللي في اللوجو)"), sub: inp("الوصف الصغير تحت اللوجو"),
       about: area("نبذة قصيرة عن الشركة", 3), phone: inp("01xxxxxxxxx", "tel"), phone2: inp("اختياري", "tel"), wa: inp("201xxxxxxxxx", "tel"),
       addr: inp("العنوان"), chips: inp("الشرائح مفصولة بفاصلة: مشروع 1، 17 فدان، ...")
     };
@@ -230,6 +232,7 @@ if (IMG.hero) { const hr = document.querySelector(".hero"); hr.classList.add("ha
       fld("اسم الشركة", F.name), fld("الاسم القصير", F.short), fld("الوصف الصغير", F.sub), fld("نبذة (about)", F.about),
       fld("التليفون", F.phone, true), fld("تليفون تاني (اختياري)", F.phone2, true), fld("واتساب (بالصيغة الدولية، من غير + )", F.wa, true),
       fld("العنوان", F.addr), fld("الشرائح", F.chips),
+      fld("قصة «مساعدنا» في «جرّب الفرق»", F.sg), fld("قصة «مساعد بيخترع»", F.sb),
       mk("b", "الألوان"));
     const cr = mk("div", "", "cl"); cr.append(fld("الأساسي", C.n), fld("الأغمق", C.n2), fld("التمييز", C.gd)); coBox.appendChild(cr);
     // ----- اختيار التصميم: معاينة حيّة مصغّرة لكل تصميم ببيانات الشركة اللي كتبتها -----
@@ -287,6 +290,7 @@ if (IMG.hero) { const hr = document.querySelector(".hero"); hr.classList.add("ha
       const SITE = { name, about, phone, whatsapp: wa, address: F.addr.value.trim(), preparedBy: null, projects };
       if (phone2) SITE.phone2 = phone2;
       const UI = { short, sub: F.sub.value.trim(), chips: F.chips.value.split(/[,،]/).map(s => s.trim()).filter(Boolean), calls: phone2 ? [{ label: "اتصل بالخط التاني", phone: "phone2" }] : [], badges: projects.some(p => p.payment || p.delivery), vars: deriveVars(C.n.value, C.n2.value, C.gd.value), sections: [] };
+      if (F.sg.value !== "") UI.sg = +F.sg.value; if (F.sb.value !== "") UI.sb = +F.sb.value;
       if (!pv) { if (chosen < 0) return bad("اختار تصميم الأول: اضغط «عاين التصاميم»"); UI.css = window.THEMES.css(chosen); UI.theme = chosen + 1; }
       return { slug, SITE, UI, images };
     }
@@ -417,64 +421,39 @@ function openWA() {
   let n = L.indexOf(UI.slug);
   if (n < 0) { n = 0; for (const c of String(UI.slug || SITE.name)) n = (n * 31 + c.charCodeAt(0)) % 997; }
   const p = $("pk"); if (p) p.classList.add("pk" + (n % 7), "gm" + (n % 6), "bm" + ((n * 5 + 2) % 6));
-  // روبوتات بتترسم وتختفي وتتعاد. كل ديمو له تركيبة خاصة (n للصح، n+13 للغلط)
-  function robot(k, good) {
-    let x = (k * 7 + 3) % 400; const pick = m => { const v = x % m; x = Math.floor(x / m); return v; };
-    const H = pick(5), E = pick(5), A = pick(4), B = pick(4), P = k % 3, sw = 2.4 + (k % 3) * .4;
-    let o = [], d = 0;
-    const s = (tag, at, cls) => { o.push("<" + tag + ' class="dw ' + (cls || "") + '" style="--d:' + (d += .12).toFixed(2) + 's" ' + at + "/>"); };
-    // الرأس
-    [() => s("rect", 'x="16" y="16" width="32" height="24" rx="8"', "fl"),
-     () => s("circle", 'cx="32" cy="28" r="14"', "fl"),
-     () => s("path", 'd="M20 16h24l6 12-6 12H20l-6-12z"', "fl"),
-     () => s("rect", 'x="14" y="16" width="36" height="24" rx="3"', "fl"),
-     () => s("path", 'd="M18 40V26a14 12 0 0 1 28 0v14z"', "fl")][H]();
-    // الإريال
-    [() => { s("path", 'd="M32 16V8"'); s("circle", 'cx="32" cy="6" r="2.5"', "ac"); },
-     () => { s("path", 'd="M24 17l-4-8M40 17l4-8"'); s("circle", 'cx="20" cy="8" r="2"', "ac"); s("circle", 'cx="44" cy="8" r="2"', "ac"); },
-     () => { s("path", 'd="M14 24h-4v8h4M50 24h4v8h-4"'); },
-     () => { s("path", 'd="M32 16v-5M25 9h14"', "ac"); }][A]();
-    // العينين
-    if (good) [() => { s("circle", 'cx="26" cy="27" r="3"', "ey"); s("circle", 'cx="38" cy="27" r="3"', "ey"); },
-     () => s("rect", 'x="21" y="24" width="22" height="7" rx="3.5"', "ey"),
-     () => { s("path", 'd="M23 28q3-4 6 0M35 28q3-4 6 0"'); },
-     () => { s("rect", 'x="22" y="23" width="7" height="7" rx="1"', "ey"); s("rect", 'x="35" y="23" width="7" height="7" rx="1"', "ey"); },
-     () => { s("circle", 'cx="26" cy="27" r="4"'); s("circle", 'cx="38" cy="27" r="4"'); s("circle", 'cx="26" cy="27" r="1.2"', "ey"); s("circle", 'cx="38" cy="27" r="1.2"', "ey"); }][E]();
-    else [() => { s("path", 'd="M23 24l6 6M29 24l-6 6M35 24l6 6M41 24l-6 6"'); },
-     () => { s("path", 'd="M26 27m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 27m-4 0a4 4 0 1 0 8 0"', "sp"); },
-     () => { s("circle", 'cx="26" cy="27" r="2"', "ey"); s("circle", 'cx="38" cy="27" r="4.5"'); },
-     () => { s("path", 'd="M22 25l7 3M42 25l-7 3"'); s("circle", 'cx="26" cy="30" r="1.5"', "ey"); s("circle", 'cx="38" cy="30" r="1.5"', "ey"); },
-     () => { s("path", 'd="M22 27h7M35 27h7M25 24v6M39 24v6"', "sp"); }][E]();
-    // البُق
-    s("path", good ? ['d="M27 34q5 4 10 0"', 'd="M28 35h8"', 'd="M26 33q6 6 12 0"'][P] : ['d="M25 35l3-2 3 2 3-2 3 2"', 'd="M27 36q5-4 10 0"', 'd="M26 34h12"'][P]);
-    // الجسم
-    [() => s("rect", 'x="21" y="43" width="22" height="15" rx="5"', "fl"),
-     () => s("path", 'd="M19 58l3-15h20l3 15z"', "fl"),
-     () => s("ellipse", 'cx="32" cy="50" rx="12" ry="8"', "fl"),
-     () => s("rect", 'x="20" y="43" width="24" height="15" rx="2"', "fl")][B]();
-    // الرجلين أو العجل
-    [() => s("path", 'd="M26 58v4M38 58v4"'), () => { s("circle", 'cx="26" cy="60" r="2.5"'); s("circle", 'cx="38" cy="60" r="2.5"'); }, () => s("path", 'd="M22 61h20"', "ac")][P]();
-    // المشهد
-    if (good) {
-      s("path", 'd="M43 47q7-3 9-9"'); s("path", 'd="M21 47q-6 3-7 9"');
-      [() => { s("rect", 'x="48" y="28" width="11" height="13" rx="1.5"', "pp"); s("path", 'd="M50.5 32h6M50.5 35h6M50.5 38h4"'); },
-       () => { s("path", 'd="M47 38l6-6 6 6v6H47z"', "pp"); s("path", 'd="M52 44v-4h2v4"'); },
-       () => { s("path", 'd="M46 20h14v9h-8l-3 3v-3h-3z"', "pp"); s("path", 'd="M49 25l2 2 4-4"'); }][P]();
-      s("path", 'd="M8 41l2 2 4-4"', "tk");
-    } else {
-      s("path", 'd="M43 47l7-5 2 4"'); s("path", 'd="M21 47l-7-5-2 4"');
-      [() => { s("rect", 'x="48" y="34" width="10" height="10" rx="2"', "pp"); s("circle", 'cx="51" cy="37" r=".8"', "ey"); s("circle", 'cx="55" cy="41" r=".8"', "ey"); },
-       () => { s("circle", 'cx="54" cy="36" r="6"', "pp"); s("path", 'd="M54 32v8M51.5 34h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"'); },
-       () => { s("path", 'd="M46 18l4 4M50 18l-4 4M56 30l3 3M59 30l-3 3"', "sp"); s("path", 'd="M53 40v1M53 37a2 2 0 1 0-2-2"'); }][P]();
-      s("path", 'd="M8 12q2-4 4 0t4 0"', "tk"); s("path", 'd="M6 40a2.5 2.5 0 1 1 3 2.5v2M9 48v.5"', "tk");
-    }
-    s("path", 'd="M4 63h56"', "gr");
-    return '<svg class="rb ' + (good ? "rg" : "rx") + '" viewBox="0 0 64 66" style="--sw:' + sw + ';--t:' + (5.5 + (k % 4) * .6).toFixed(1) + 's" aria-hidden="true">' + o.join("") + "</svg>";
+  // قصص «جرّب الفرق»: 3 لمساعدنا و3 لبيخترع. الروبوت شمال والقصة يمين من غير تداخل. UI.sg / UI.sb بيختاروا القصة من لوحة الشركات
+  const SG = ["بيدوّر في ملفات الشركة", "بيرد على 30 رسالة", "بيحجز ميعاد معاينة"], SB = ["بيرمي زهر يخترع سعر", "ميعاد مش موجود", "الملفات بتقع منه"];
+  function scene(i, good) {
+    const A = (nm, d) => 'class="sa" style="animation-name:' + nm + (d ? ";animation-delay:" + d + "s" : "") + '"';
+    const W = (nm, d, inner) => "<g><g " + A(nm, d) + ">" + inner + "</g></g>";
+    const say = (x, y, w, t, nm, f, c) => W(nm, 0, '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="22" rx="10" fill="' + (f || "var(--k)") + '"/><text x="' + (x + w / 2) + '" y="' + (y + 15) + '" font-size="11" font-weight="800" fill="' + (c || "#fff") + '" text-anchor="middle">' + t + "</text>");
+    const ask = t => say(100, 2, 96, t, "sq", "#e8ecf3", "#14213d");
+    const eyes = good ? '<g class="sbl"><rect x="30" y="50" width="8" height="15" rx="4" fill="var(--e)"/><rect x="54" y="50" width="8" height="15" rx="4" fill="var(--e)"/></g>'
+      : '<circle cx="34" cy="58" r="6" fill="none" stroke="var(--e)" stroke-width="3" stroke-dasharray="20 6"/><circle cx="58" cy="58" r="6" fill="none" stroke="var(--e)" stroke-width="3" stroke-dasharray="20 6"/>';
+    const bot = mv => W(mv, 0, '<path d="M46 32v-9" stroke="var(--d)" stroke-width="3"/><circle cx="46" cy="20" r="4.5" fill="var(--k)"/><path d="M20 34h52a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12H40l-12 10V82h-8A12 12 0 0 1 8 70V46a12 12 0 0 1 12-12z" fill="var(--d)" stroke="#fff" stroke-width="3"/>' + eyes);
+    const cal = (x, y, w, h) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="#fff" stroke="var(--d)" stroke-width="2.5"/><rect x="' + x + '" y="' + y + '" width="' + w + '" height="14" rx="7" fill="var(--k)"/>';
+    let s;
+    if (good) s = [
+      bot("stn") + ask("بكام شقة ١٢٠ م؟") + W("sdi", 0, '<rect x="134" y="34" width="40" height="52" rx="5" fill="#fff" stroke="var(--d)" stroke-width="2.5"/><path d="M141 46h26M141 56h26M141 66h26M141 76h16" stroke="#c9d1dc" stroke-width="3"/><rect ' + A("shl") + ' x="139" y="62" width="30" height="8" rx="2" fill="var(--k)"/>')
+        + W("sle", 0, '<circle cx="142" cy="46" r="9" fill="#fff8" stroke="var(--k)" stroke-width="3.5"/><path d="M148 53l7 7" stroke="var(--k)" stroke-width="4.5" stroke-linecap="round"/>') + say(96, 98, 100, "من ملف المشروع ✓", "san"),
+      bot("sbo") + [0, 1, 2].map(j => W("sms", j * .35, '<rect x="106" y="' + (6 + j * 28) + '" width="62" height="20" rx="9" fill="#e8ecf3"/><rect x="114" y="' + (13 + j * 28) + '" width="' + (30 + j * 6) + '" height="5" rx="2" fill="#b7c1cf"/>')
+        + W("stk", 1.4 + j * .15, '<circle cx="182" cy="' + (16 + j * 28) + '" r="9" fill="var(--k)"/><path d="M177 ' + (16 + j * 28) + 'l4 4 7-7" fill="none" stroke="#fff" stroke-width="3"/>')).join("")
+        + '<text class="scn" x="104" y="112" font-size="13" font-weight="900" fill="var(--k)">٣٠ رسالة اترد عليها</text>',
+      bot("stn") + W("scl", 0, cal(112, 6, 76, 70) + [...Array(12)].map((_, j) => '<rect x="' + (120 + (j % 4) * 17) + '" y="' + (26 + Math.floor(j / 4) * 15) + '" width="12" height="10" rx="2" fill="#e8ecf3"/>').join("") + '<rect ' + A("sfi") + ' x="137" y="41" width="12" height="10" rx="2" fill="var(--k)"/>')
+        + say(96, 96, 100, "المعاينة السبت ٥م ✓", "san")][i];
+    else s = [
+      bot("swo") + ask("بكام شقة ١٢٠ م؟") + W("sdc", 0, '<rect x="136" y="32" width="28" height="28" rx="6" fill="var(--k)"/><circle cx="143" cy="39" r="3" fill="#fff"/><circle cx="150" cy="46" r="3" fill="#fff"/><circle cx="157" cy="53" r="3" fill="#fff"/>')
+        + W("sst", 0, '<rect x="122" y="66" width="56" height="20" rx="4" fill="#fff" stroke="var(--k)" stroke-width="3"/><text x="150" y="81" font-size="13" font-weight="900" fill="var(--k)" text-anchor="middle">وهمي</text>') + say(96, 98, 100, "٣٠٠ ألف بس! 🤑", "scr"),
+      bot("swo") + ask("ممكن معاينة؟") + W("scl", 0, cal(114, 34, 64, 58) + '<g ' + A("sfl") + '><text x="146" y="80" font-size="17" font-weight="900" fill="var(--d)" text-anchor="middle">٣١ فبراير</text></g>')
+        + W("sal", 0, '<circle cx="188" cy="44" r="9" fill="var(--k)"/><text x="188" y="49" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">!</text>'),
+      bot("swo") + [["sf1", 0], ["sf2", 14], ["sf3", 28]].map(([f, y]) => W("sca", 0, W(f, 0, '<rect x="' + (130 + y / 2) + '" y="' + (8 + y) + '" width="44" height="12" rx="3" fill="var(--k)" opacity="' + (1 - y / 70) + '"/>'))).join("")
+        + say(96, 98, 100, "مش عارف… يمكن؟ 🤷", "san")][i];
+    return '<svg class="sc ' + (good ? "sg" : "sx") + '" viewBox="0 0 200 124" aria-hidden="true">' + s + "</svg>";
   }
+  const sg = Number.isInteger(UI.sg) ? UI.sg % 3 : n % 3, sb = Number.isInteger(UI.sb) ? UI.sb % 3 : (n + 1) % 3;
   const ig = document.querySelector("#og .ic"), ib = document.querySelector("#ob .ic");
-  if (ig) ig.innerHTML = robot(n % 400, true);
-  if (ib) ib.innerHTML = robot((n + 13) % 400, false);
-  document.querySelectorAll(".rb .dw").forEach(e => { let L = 60; try { L = Math.ceil(e.getTotalLength()) + 2; } catch (_) {} e.style.setProperty("--L", L); });
+  if (ig) ig.innerHTML = scene(sg, true);
+  if (ib) ib.innerHTML = scene(sb, false);
 })();
 $("ob").onclick = () => openChat("bad");
 $("og").onclick = () => openChat("good");
